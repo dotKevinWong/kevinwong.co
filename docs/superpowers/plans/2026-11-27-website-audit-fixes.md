@@ -252,9 +252,9 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-11 and UP-10. **After Task 10.** **Model:** Sonnet. **Files:** Modify `components/pages/Snapshots.tsx`, `components/PhotoPost.tsx`.
 
-- [ ] **Step 1:** Apply UP-11 and run its checks. Locally `/snapshots` is in its error state: the text uses `red.fg`, the copy is the block's, and "Try again" refetches (one new request in the network list).
-- [ ] **Step 2:** Apply UP-10. Keep `isSeen` and the dot's `opacity` line (D12 defaults to no). It cannot be seen locally (no data): a second reviewer reads the diff against the block, and "check the carousel dots and alt text on production after deploy" goes in the final report.
-- [ ] **Step 3:** Full checks, then commit: `Improve the /snapshots error state and the carousel's dots and alt text`.
+- [x] **Step 1:** Apply UP-11 and run its checks. Locally `/snapshots` is in its error state: the text uses `red.fg`, the copy is the block's, and "Try again" refetches (one new request in the network list).
+- [x] **Step 2:** Apply UP-10. Keep `isSeen` and the dot's `opacity` line (D12 defaults to no). It cannot be seen locally (no data): a second reviewer reads the diff against the block, and "check the carousel dots and alt text on production after deploy" goes in the final report.
+- [x] **Step 3:** Full checks, then commit: `Improve the /snapshots error state and the carousel's dots and alt text`.
 
 ### Task 21: An honest 404 (UP-17)
 

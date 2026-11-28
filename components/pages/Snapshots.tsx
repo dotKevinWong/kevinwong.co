@@ -85,7 +85,7 @@ export const SnapshotsPage = () => {
         return `/api/snapshots?${search.toString()}`
     }, [pageSize])
 
-    const { data, error, isLoading, isValidating, setSize } = useSWRInfinite<SnapshotsResponse>(
+    const { data, error, isLoading, isValidating, setSize, mutate } = useSWRInfinite<SnapshotsResponse>(
         getKey,
         fetcher,
         { revalidateFirstPage: false }
@@ -152,7 +152,12 @@ export const SnapshotsPage = () => {
                 </Flex>
             )
         } else if (error) {
-            content = <Text color="red.500">Could not load snapshots from the database.</Text>
+            content = (
+                <Flex direction="column" align="start" gap={3}>
+                    <Text color="red.fg" role="alert">Snapshots couldn&apos;t load.</Text>
+                    <Button variant="outline" size="sm" onClick={() => void mutate()}>Try again</Button>
+                </Flex>
+            )
         } else {
             content = <Text>No snapshots found yet.</Text>
         }
@@ -186,7 +191,7 @@ export const SnapshotsPage = () => {
                     doesn't drop keyboard focus; it just ignores presses until then. */}
                 {hasMore ? (
                     <Flex direction="column" align="center" py={6} gap={3}>
-                        {error && !isValidating ? <Text color="red.500">Could not load more snapshots.</Text> : null}
+                        {error && !isValidating ? <Text color="red.fg">Could not load more snapshots.</Text> : null}
                         <Button
                             variant="outline"
                             size="sm"

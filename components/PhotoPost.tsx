@@ -88,7 +88,7 @@ export const PhotoPost = (props: PhotoPostProps) => {
     }
 
     const sourceName = "Instagram"
-    const altText = props.description || activeMedia?.publicId || "Snapshot"
+    const altText = mediaCount > 1 ? `Photo ${normalizedIndex + 1} of ${mediaCount}` : "Photo"
 
     const activeRatio = useMemo(() => {
         if (!activeMedia?.width || !activeMedia?.height) {
@@ -163,7 +163,7 @@ export const PhotoPost = (props: PhotoPostProps) => {
             </Box>
 
             {mediaCount > 1 ? (
-                <Flex mt={2} gap={1} justify="center">
+                <Flex mt={1} justify="center" wrap="wrap">
                     {Array.from({ length: mediaCount }).map((_, index) => {
                         const isSeen = seenPositions.has(index) && Boolean(mediaByPosition[index])
 
@@ -172,13 +172,20 @@ export const PhotoPost = (props: PhotoPostProps) => {
                                 key={`${props.postId}-${index}`}
                                 type="button"
                                 aria-label={`View media ${index + 1}`}
+                                aria-current={index === normalizedIndex ? "true" : undefined}
                                 onClick={() => goToPosition(index)}
-                                w="2"
-                                h="2"
+                                boxSize="6"
+                                display="grid"
+                                placeItems="center"
                                 borderRadius="full"
-                                opacity={isSeen ? 1 : 0.6}
-                                bg={index === normalizedIndex ? "pink.500" : "gray.400"}
-                            />
+                            >
+                                <chakra.span
+                                    boxSize="2"
+                                    borderRadius="full"
+                                    opacity={isSeen ? 1 : 0.6}
+                                    bg={index === normalizedIndex ? "pink.500" : "gray.400"}
+                                />
+                            </chakra.button>
                         )
                     })}
                 </Flex>
