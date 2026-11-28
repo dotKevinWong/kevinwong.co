@@ -28,7 +28,7 @@ user-facing latency on /snapshots.
 
 ## Status: the zero-change batch has been applied (2026-11-05)
 
-Kevin approved the zero-change batch, and it has been applied. It is not committed yet.
+Kevin approved the zero-change batch, and it has been applied. It was committed in e4a1eaa.
 
 **Items applied:** L2, L4 (all except `lib/macos.ts`, kept as is), L5, L6, L8, L13, L14, L15,
 L16, L18, L19, L21, L26, L27, L28, L33, L34, and M3's zero-change step.
@@ -62,7 +62,7 @@ line by line.
 
 ## Status: the remaining items have been applied (2026-11-05)
 
-Kevin then said "Fix everything". Nothing is committed yet.
+Kevin then said "Fix everything". It was committed in e4a1eaa, and the Cloudinary finish in 3c01b05.
 
 **Applied:** M2, the rest of M3, M4, L1, L3, L7, L12 together with the lease fencing from TODO.md,
 L22, L24, L29, L30, L31, L35, L36, L38, L39, L40, L41, and tests for `lib/macos.ts` (from L4).

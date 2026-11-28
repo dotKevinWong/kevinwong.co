@@ -177,8 +177,8 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-code.md` DC-6, DC-8, DC-11. **Model:** Sonnet. **Files:** Modify `TODO.md`, `docs/audits/2026-11-05-codebase-audit.md`, `lib/instagram.js` (one comment).
 
-- [ ] **Step 1:** Apply the three blocks' corrected text. Full checks.
-- [ ] **Step 2:** Commit: `Correct stale notes in TODO.md, the 2026-11-05 audit and one comment`.
+- [x] **Step 1:** Apply the three blocks' corrected text. Full checks.
+- [x] **Step 2:** Commit: `Correct stale notes in TODO.md, the 2026-11-05 audit and one comment`.
 
 **Phase 3 review:** one Sonnet reviewer per task; no phase review.
 

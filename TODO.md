@@ -97,7 +97,7 @@ All unused or oversized, found in the audit. Everything is in git history if nee
 
 ### Upgrades waiting on upstream
 
-- [ ] **ESLint 10.** `eslint-config-next` 16.4.2 still depends on `eslint-plugin-react` 7.x,
+- [ ] **ESLint 10.** `eslint-config-next` 16.4.6 still depends on `eslint-plugin-react` 7.x,
   which crashes on ESLint 10 (`contextOrFilename.getFilename is not a function`). Tracked in
   jsx-eslint/eslint-plugin-react#4018 and vercel/next.js#89764. Held at 9.39.5 until a
   compatible `eslint-config-next` ships.
