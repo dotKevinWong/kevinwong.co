@@ -27,8 +27,8 @@ import { loadEnvFiles } from "./load-env.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SQL_DIR = path.join(ROOT, "sql");
 
-export const FIXTURE = path.join(ROOT, "tests", "fixtures", "prod-schema.sql");
-export const TEST_ENV_FILE = path.join(ROOT, ".env.test.local");
+const FIXTURE = path.join(ROOT, "tests", "fixtures", "prod-schema.sql");
+const TEST_ENV_FILE = path.join(ROOT, ".env.test.local");
 
 const USAGE = "Usage: npm run db:test -- dump-schema | reset";
 
@@ -165,7 +165,7 @@ export async function resetTestDatabase({ url, applyMigrations = true, log = () 
 const lineCount = (text) => text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
 
 /** Read production's public schema (read-only) into tests/fixtures/prod-schema.sql. */
-export async function dumpSchema({ env, log = console.log }) {
+async function dumpSchema({ env, log = console.log }) {
   // Derives the direct host and refuses a pooler.
   const url = resolveTargetUrl({ urlEnv: null }, env);
 

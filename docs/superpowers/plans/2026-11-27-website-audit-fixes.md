@@ -152,9 +152,9 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-code.md` DC-2. **Model:** Sonnet. **Files:** Modify `lib/snapshots.js` (`normalizeMedia`), `lib/blob-store.js` (`folderFor`), `scripts/test-db.mjs` (`FIXTURE`, `TEST_ENV_FILE`, `dumpSchema`), `components/admin/api.ts` (`postJson`), `tests/helpers/db.mjs` (`OTHER_PROJECT_PORTS`).
 
-- [ ] **Step 1:** For each symbol, `git grep -n "<symbol>"` and confirm no import from another file, tests included. (`lib/admin/client.js` has its own `postJson`, which tests import; that is not an importer of `api.ts`.)
-- [ ] **Step 2:** Remove the `export` keyword on each. Full checks: tsc catches a missed TSX importer, `npm run test:unit` catches a missed `.mjs` importer.
-- [ ] **Step 3:** Commit: `Drop seven exports nothing imports`.
+- [x] **Step 1:** For each symbol, `git grep -n "<symbol>"` and confirm no import from another file, tests included. (`lib/admin/client.js` has its own `postJson`, which tests import; that is not an importer of `api.ts`.)
+- [x] **Step 2:** Remove the `export` keyword on each. Full checks: tsc catches a missed TSX importer, `npm run test:unit` catches a missed `.mjs` importer.
+- [x] **Step 3:** Commit: `Drop seven exports nothing imports`.
 
 ### Task 10: Remove PhotoPost's constant props (DC-3 + DC-13)
 
