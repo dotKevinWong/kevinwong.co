@@ -90,7 +90,7 @@ export const Sidebar = ({ inDrawer = false }: { inDrawer?: boolean }) => {
               )}
             </Flex>
           )}
-          <Stack>
+          <Stack as="nav" aria-label="Main">
             {NAV_ITEMS.map(({ href, label }) => (
               <NavButton key={href} label={label} icon={NAV_ICONS[href]} collapsed={isCollapsed} href={href} />
             ))}

@@ -217,10 +217,10 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-5, all parts except the NowPlaying `<footer>` (that is Task 17, so one `contentinfo` landmark remains until then). **Model:** Opus (shared shell). **Files:** Modify `components/Sidebar.tsx`, `components/PageShell.tsx`, `components/NavButton.tsx`.
 
-- [ ] **Step 1:** Apply the block's edits. `aria-current="page"` already exists; the fix adds the `_currentPage` style, not the attribute. Do not add `tabIndex` to `<main>` (the block explains why).
-- [ ] **Step 2:** Run the block's checks: one `navigation` landmark and one `main`; the skip link is the first Tab stop and is visible when focused (above the sidebar); after Enter on it, the next Tab lands on the first link inside `main`; on `/stats` the Statistics button has the gray.200 (light) or gray.800 (dark) background and semibold text in the sidebar (1440 px), the drawer (375 px) and the collapsed sidebar (the icon tile).
-- [ ] **Step 3 (Review Focus 3):** `/projects` at 1440 px: click the desktop background and confirm `document.activeElement === document.body`; open, focus, minimize, restore and close a window with the mouse and the keyboard, unchanged. At 375 px: open and close an app, unchanged.
-- [ ] **Step 4:** Full checks, then commit: `Add a nav landmark, a skip link and a current-page style`.
+- [x] **Step 1:** Apply the block's edits. `aria-current="page"` already exists; the fix adds the `_currentPage` style, not the attribute. Do not add `tabIndex` to `<main>` (the block explains why).
+- [x] **Step 2:** Run the block's checks: one `navigation` landmark and one `main`; the skip link is the first Tab stop and is visible when focused (above the sidebar); after Enter on it, the next Tab lands on the first link inside `main`; on `/stats` the Statistics button has the gray.200 (light) or gray.800 (dark) background and semibold text in the sidebar (1440 px), the drawer (375 px) and the collapsed sidebar (the icon tile).
+- [x] **Step 3 (Review Focus 3):** `/projects` at 1440 px: click the desktop background and confirm `document.activeElement === document.body`; open, focus, minimize, restore and close a window with the mouse and the keyboard, unchanged. At 375 px: open and close an app, unchanged.
+- [x] **Step 4:** Full checks, then commit: `Add a nav landmark, a skip link and a current-page style`.
 
 ### Task 17: NowPlaying contrast, semantics and motion (UP-4, UP-5 part 2, UP-9, UP-18 part 3)
 

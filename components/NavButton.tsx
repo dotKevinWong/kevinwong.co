@@ -24,6 +24,7 @@ export const NavButton = (props: NavButtonProps) => {
       variant="ghost"
       justifyContent={collapsed ? 'center' : 'start'}
       px={collapsed ? '0' : undefined}
+      _currentPage={{ bg: 'colorPalette.muted', fontWeight: 'semibold' }}
       {...buttonProps}
     >
       <NextLink
