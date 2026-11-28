@@ -226,11 +226,11 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-4, UP-5 (the NowPlaying part), UP-9, UP-18 (part 3). One task because all four edit `components/NowPlaying.tsx`. **Model:** Opus (shares `useNowPlaying` with the desktop). **Files:** Modify `components/NowPlaying.tsx`, `components/TopTracks.tsx` (UP-4's second site, the "unavailable" text).
 
-- [ ] **Step 1:** Apply the four blocks' edits.
-- [ ] **Step 2:** Run UP-4's and UP-5's checks: "Not Playing" computes `rgb(82, 82, 91)` in light mode and is unchanged in dark (`rgb(161, 161, 170)`); `/stats` locally shows "Top tracks are unavailable" in the same `fg.muted` colour; `read_page` shows `complementary "Now playing on Spotify"` and no `contentinfo`.
-- [ ] **Step 3:** Run UP-9's and UP-18's checks with a stubbed `/api/nowplaying` response (a playing track with a title of 40 or more characters, stubbed in the browser, no file change): under reduced motion the marquee's `animationName` is `none`; on hover its `animationPlayState` is `paused`; in dark mode the progress track is the `bg.emphasized` colour.
-- [ ] **Step 4 (Review Focus 3):** `/projects`: the Spotify window still shows its state and updates; the sidebar and the window still share one `/api/nowplaying` request per poll (network list).
-- [ ] **Step 5:** Full checks, then commit: `Fix NowPlaying's contrast, landmark role and reduced-motion marquee`.
+- [x] **Step 1:** Apply the four blocks' edits.
+- [x] **Step 2:** Run UP-4's and UP-5's checks: "Not Playing" computes `rgb(82, 82, 91)` in light mode and is unchanged in dark (`rgb(161, 161, 170)`); `/stats` locally shows "Top tracks are unavailable" in the same `fg.muted` colour; `read_page` shows `complementary "Now playing on Spotify"` and no `contentinfo`.
+- [x] **Step 3:** Run UP-9's and UP-18's checks with a stubbed `/api/nowplaying` response (a playing track with a title of 40 or more characters, stubbed in the browser, no file change): under reduced motion the marquee's `animationName` is `none`; on hover its `animationPlayState` is `paused`; in dark mode the progress track is the `bg.emphasized` colour.
+- [x] **Step 4 (Review Focus 3):** `/projects`: the Spotify window still shows its state and updates; the sidebar and the window still share one `/api/nowplaying` request per poll (network list).
+- [x] **Step 5:** Full checks, then commit: `Fix NowPlaying's contrast, landmark role and reduced-motion marquee`.
 
 ### Task 18: Link colour and names on Home and the blog (UP-3, UP-16)
 

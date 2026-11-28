@@ -25,6 +25,8 @@ const ensureMarqueeStyle = () => {
       50%, 70% { transform: translateX(var(--marquee-offset)); }
       100% { transform: translateX(0); }
     }
+    .np-marquee:hover, .np-marquee:focus-visible { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) { .np-marquee { animation: none !important; } }
   `;
   document.head.appendChild(style);
 };
@@ -59,6 +61,7 @@ const MarqueeText = ({ children, href, measureKey }: { children: React.ReactNode
     <div ref={containerRef} style={{ overflow: "hidden", whiteSpace: "nowrap", maxWidth: "100%" }}>
       <Link
         as="a"
+        className="np-marquee"
         href={href}
         target="_blank"
         rel="noopener noreferrer"
@@ -120,7 +123,7 @@ export const NowPlaying = ({ collapsed = false }: { collapsed?: boolean }) => {
   }
 
   return(
-  <Container as="footer">
+  <Container as="aside" aria-label="Now playing on Spotify">
       <Flex
         justify="space-between"
         align="center"
@@ -129,7 +132,7 @@ export const NowPlaying = ({ collapsed = false }: { collapsed?: boolean }) => {
       >
         <VStack align="left" width="100%">
         <Text fontWeight="extrabold">{data?.songUrl ? "Spotify – Now Playing" : "Spotify"}</Text>
-        <HStack gap={2} color={{ base: 'gray.500', _dark: 'gray.400' }}>
+        <HStack gap={2} color="fg.muted">
           <Link as="a" href={data?.albumUrl} target="_blank" rel="noopener noreferrer"><Image width="64px" mr="2" loading="lazy" src={(data?.songUrl && data.albumImageUrl) || "/album.png"} alt={data?.songUrl ? data?.album : "Not Playing"}/></Link>
           <VStack align="left" gap={1} overflow="hidden" maxW="calc(100% - 80px)">
             {data?.songUrl ? (
@@ -147,7 +150,7 @@ export const NowPlaying = ({ collapsed = false }: { collapsed?: boolean }) => {
         </HStack>
         {data?.songUrl ? (
           <Box width="100%" mt={2}>
-            <Box h="6px" bg="gray.200" borderRadius="full" overflow="hidden">
+            <Box h="6px" bg="bg.emphasized" borderRadius="full" overflow="hidden">
               <Box h="100%" bg="green.400" width={progressWidth} transition="width 0.9s linear" />
             </Box>
             <HStack justify="space-between" mt={1}>

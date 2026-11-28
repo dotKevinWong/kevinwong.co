@@ -29,7 +29,7 @@ export const TopTracks = () => {
                 <Heading>Top Tracks</Heading>
                 <Text mb={4}>Curious to what I&#39;m currently listening to? Here are my current top tracks</Text>
                 {(data || error) && !tracks ? (
-                    <Text color={{ base: 'gray.500', _dark: 'gray.400' }}>
+                    <Text color="fg.muted">
                         Top tracks are unavailable right now.
                     </Text>
                 ) : null}
