@@ -22,11 +22,9 @@ interface PhotoPostProps {
     postId: string;
     // Every slide of the post, from /api/snapshots.
     media: SnapshotMedia[];
-    mediaCount: number;
     description: string;
     date: string;
     sourceHref?: string | null;
-    sourceName?: string;
 }
 
 const normalizeIndex = (index: number, count: number) => {
@@ -63,7 +61,7 @@ export const PhotoPost = (props: PhotoPostProps) => {
     }
 
     const mediaByPosition = useMemo(() => buildMediaByPosition(props.media), [props.media])
-    const mediaCount = Math.max(props.mediaCount, props.media.length)
+    const mediaCount = props.media.length
     const normalizedIndex = normalizeIndex(mediaIndex, mediaCount)
     const activeMedia = mediaByPosition[normalizedIndex]
 
@@ -89,7 +87,7 @@ export const PhotoPost = (props: PhotoPostProps) => {
         goToPosition(mediaIndex + 1)
     }
 
-    const sourceName = props.sourceName || "Instagram"
+    const sourceName = "Instagram"
     const altText = props.description || activeMedia?.publicId || "Snapshot"
 
     const activeRatio = useMemo(() => {

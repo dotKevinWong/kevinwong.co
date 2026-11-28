@@ -160,9 +160,9 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-code.md` "DC-3 + DC-13 (+ RM-15)", the DC-3 and DC-13 parts only. Keep the "seen" set and `mediaByPosition` (RM-15 is D12, default no). **Model:** Sonnet. **Files:** Modify `components/PhotoPost.tsx`, `components/pages/Snapshots.tsx`.
 
-- [ ] **Step 1:** Make the block's edits. Then run the block's grep, `git grep -n "sourceName\|props.mediaCount"`, and compare with the result the block states. `npx tsc --noEmit` clean.
-- [ ] **Step 2:** `/snapshots` cannot load data locally. Confirm the page renders its error state as before, and read the diff to confirm the rendered JSX is identical apart from the two removed props.
-- [ ] **Step 3:** Full checks, then commit: `Remove PhotoPost's sourceName and mediaCount props`.
+- [x] **Step 1:** Make the block's edits. Then run the block's grep, `git grep -n "sourceName\|props.mediaCount"`, and compare with the result the block states. `npx tsc --noEmit` clean.
+- [x] **Step 2:** `/snapshots` cannot load data locally. Confirm the page renders its error state as before, and read the diff to confirm the rendered JSX is identical apart from the two removed props.
+- [x] **Step 3:** Full checks, then commit: `Remove PhotoPost's sourceName and mediaCount props`.
 
 ### Task 11: Make the client-safe lib JSDoc true (RM-5)
 

@@ -165,11 +165,9 @@ export const SnapshotsPage = () => {
                             key={post.id}
                             postId={post.id}
                             media={post.slides}
-                            mediaCount={post.mediaCount}
                             description={post.caption}
                             date={formatPostedAt(post.postedAt)}
                             sourceHref={post.instagramUrl}
-                            sourceName="Instagram"
                         />
                     ))}
                     <Box
