@@ -68,3 +68,14 @@ test("restoring a minimizing window ignores the minimize's stale phaseEnd", () =
   assert.equal(s.wins[0].minimized, false);
   assert.equal(s.active, "spotify-1");
 });
+
+// Characterization: clamp shrinks a frame to the bounds and never grows it back. That's why Desktop.tsx's
+// ResizeObserver only dispatches clamp while WINDOWED_QUERY matches: a visit below 64em must not shrink parked windows.
+test("clamp shrinks a frame to narrow bounds and does not grow it back", () => {
+  const finder = { x: 30, y: 40, w: 820, h: 560 };
+  let s = wmReducer(initialWMState, { type: "open", app: "finder", frame: finder, animate: false });
+  s = wmReducer(s, { type: "clamp", bounds: { w: 375, h: 700 } });
+  assert.deepEqual(s.wins[0].frame, { x: 30, y: 40, w: 375, h: 560 });
+  s = wmReducer(s, { type: "clamp", bounds: { w: 960, h: 800 } });
+  assert.deepEqual(s.wins[0].frame, { x: 30, y: 40, w: 375, h: 560 });
+});

@@ -299,9 +299,9 @@ The desktop has no automated tests apart from what Task 22 adds. Every task ends
 
 **Spec:** `verify-ui-desktop-admin.md` UD-5 (the corrected fix). **Model:** Opus. **Files:** Modify `components/desktop/Desktop.tsx`. Optional, per the block: one characterization test in `tests/desktop-window-manager.test.mjs`.
 
-- [ ] **Step 1:** Reproduce first: open a window at 1280 px, resize the viewport to 375 px and back; the window is smaller than its minimum.
-- [ ] **Step 2:** Apply the block's edit. Run its regression checks in full (they include 1280 to 375 and back, a tablet rotate 1024×768 to 768×1024 and back, a zoomed window, a window minimized during the visit, a genuine desktop narrowing from 1440 to 1050 px that still pulls windows into view, both themes and reduced motion).
-- [ ] **Step 3:** Full checks, then commit: `Don't shrink windows while the desktop is in small-screen mode`.
+- [x] **Step 1:** Reproduce first: open a window at 1280 px, resize the viewport to 375 px and back; the window is smaller than its minimum.
+- [x] **Step 2:** Apply the block's edit. Run its regression checks in full (they include 1280 to 375 and back, a tablet rotate 1024×768 to 768×1024 and back, a zoomed window, a window minimized during the visit, a genuine desktop narrowing from 1440 to 1050 px that still pulls windows into view, both themes and reduced motion).
+- [x] **Step 3:** Full checks, then commit: `Don't shrink windows while the desktop is in small-screen mode`.
 
 ### Task 25: Three small desktop fixes (UD-6, UD-7, UD-4)
 

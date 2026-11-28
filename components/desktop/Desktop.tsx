@@ -31,6 +31,8 @@ import {
 const windowTitle = (win: Win) =>
   win.app === "finder" ? locationTitle(win.history[win.index]) : win.app === "terminal" ? TERMINAL_TITLE : APPS.spotify.name;
 
+const WINDOWED_QUERY = "(min-width: 64em)";
+
 /**
  * The Projects page as a macOS desktop. On large screens folders open in
  * Finder windows and the Dock launches Spotify and Terminal. On smaller
@@ -38,7 +40,7 @@ const windowTitle = (win: Win) =>
  */
 export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
   const router = useRouter();
-  const windowed = useMediaQuery("(min-width: 64em)");
+  const windowed = useMediaQuery(WINDOWED_QUERY);
   const reducedMotion = useReducedMotion();
   const animate = !reducedMotion;
 
@@ -56,7 +58,8 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
     const observer = new ResizeObserver(([entry]) => {
       const next = { w: Math.round(entry.contentRect.width), h: Math.round(entry.contentRect.height) };
       setBounds(next);
-      dispatch({ type: "clamp", bounds: next });
+      // Parked windows (below 64em) keep their frames; they're clamped when they come back.
+      if (window.matchMedia(WINDOWED_QUERY).matches) dispatch({ type: "clamp", bounds: next });
     });
     observer.observe(el);
     return () => observer.disconnect();
