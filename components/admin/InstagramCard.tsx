@@ -7,6 +7,7 @@ import { INSTAGRAM_TOKEN_REMEDY, checkNotice, importConfirmText, importNotice, p
 import { runInstagramSync } from "./api";
 import { AdminCard } from "./AdminCard";
 import type { AdminStatus, SyncResult } from "./types";
+import { ERROR_TEXT } from "./colors";
 
 type Notice = { status: "info" | "success" | "warning" | "error"; text: string };
 
@@ -109,7 +110,7 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
                         <Text color="fg.muted" fontSize="sm">
                             {`Imported ${lastCron.imported}, uploads ${lastCron.uploads}, deferred ${lastCron.deferred}, skipped ${lastCron.skipped}, errors ${lastCron.errorCount}`}
                         </Text>
-                        {lastCron.error && <Text color="red.500" lineClamp={2}>{lastCron.error}</Text>}
+                        {lastCron.error && <Text color={ERROR_TEXT}>{lastCron.error}</Text>}
                     </>
                 ) : <Text>No cron run recorded yet.</Text>}
 
@@ -210,7 +211,7 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
                                                     <Button colorPalette="blue" loading={busy === "import"} loadingText="Importing…"
                                                         onClick={() => run(false)}>Import</Button>
                                                 </Dialog.Footer>
-                                                <Dialog.CloseTrigger asChild><CloseButton size="sm" /></Dialog.CloseTrigger>
+                                                <Dialog.CloseTrigger asChild><CloseButton size="sm" disabled={busy === "import"} /></Dialog.CloseTrigger>
                                             </Dialog.Content>
                                         </Dialog.Positioner>
                                     </Portal>

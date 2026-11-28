@@ -31,7 +31,7 @@ export const RunsTable = ({ runs }: { runs: Run[] }) => (
                                     <Table.Cell>{run.deferred}</Table.Cell>
                                     <Table.Cell>{run.skipped}</Table.Cell>
                                     <Table.Cell>{run.errorCount}</Table.Cell>
-                                    <Table.Cell truncate maxW="xs" title={run.error ?? undefined}>{run.error}</Table.Cell>
+                                    <Table.Cell minW="2xs" maxW="xs" whiteSpace="normal" wordBreak="break-word">{run.error}</Table.Cell>
                                 </Table.Row>
                             );
                         })}

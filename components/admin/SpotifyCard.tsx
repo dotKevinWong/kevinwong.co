@@ -3,6 +3,7 @@ import { daysBetween, daysLeftLabel, formatDate, percentOf } from "../../lib/adm
 import { spotifyBadge } from "../../lib/admin/messages";
 import { AdminCard } from "./AdminCard";
 import type { AdminStatus } from "./types";
+import { ERROR_TEXT } from "./colors";
 
 export const SpotifyCard = ({ spotify }: { spotify: AdminStatus["spotify"] }) => {
     const b = spotifyBadge(spotify.state);
@@ -46,13 +47,13 @@ export const SpotifyCard = ({ spotify }: { spotify: AdminStatus["spotify"] }) =>
 
                 {spotify.accountMatches === true && <Text>Account: the site&apos;s Spotify account</Text>}
                 {spotify.accountMatches === false && (
-                    <Text color="red.500">Account: a different Spotify account. Reconnect with the site&apos;s account.</Text>
+                    <Text color={ERROR_TEXT}>Account: a different Spotify account. Reconnect with the site&apos;s account.</Text>
                 )}
 
                 {hasRow && (
                     <>
                         <Text>{`Scopes: ${spotify.requiredScopeCount - missing.length} of ${spotify.requiredScopeCount}`}</Text>
-                        {missing.length > 0 && <Text color="red.500">{`Missing: ${missing.join(", ")}`}</Text>}
+                        {missing.length > 0 && <Text color={ERROR_TEXT}>{`Missing: ${missing.join(", ")}`}</Text>}
                     </>
                 )}
 

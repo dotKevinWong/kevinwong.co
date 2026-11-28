@@ -13,6 +13,7 @@ import { InstagramCard } from "./InstagramCard";
 import { RunsTable } from "./RunsTable";
 import { SpotifyCard } from "./SpotifyCard";
 import type { AdminPageProps, AdminStatus, FetchError } from "./types";
+import { ERROR_TEXT } from "./colors";
 
 export const AdminPage = ({ owner, initialStatus, flash }: AdminPageProps) => {
     const router = useRouter();
@@ -69,7 +70,7 @@ export const AdminPage = ({ owner, initialStatus, flash }: AdminPageProps) => {
                     </Button>
                 </HStack>
             </Flex>
-            {signOutFailed && <Text role="alert" color="red.500" mb="4">Sign-out failed. Try again.</Text>}
+            {signOutFailed && <Text role="alert" color={ERROR_TEXT} mb="4">Sign-out failed. Try again.</Text>}
 
             {flashMessage && !flashDismissed && (
                 <Alert.Root status={flashMessage.status} role={flashMessage.status === "error" ? "alert" : "status"} mb="4">

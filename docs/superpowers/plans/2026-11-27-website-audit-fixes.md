@@ -315,10 +315,10 @@ The desktop has no automated tests apart from what Task 22 adds. Every task ends
 
 **Spec:** `verify-ui-desktop-admin.md` UD-12, UD-14 and the "Do now" line of UD-15. /admin is a 404 locally, so this is verified by typecheck, lint, the admin unit tests and a careful diff read. **Model:** Sonnet. **Review:** one Opus reviewer (it cannot be seen locally). **Files:** Create `components/admin/colors.ts` (no imports). Modify `components/admin/AdminPage.tsx`, `components/admin/SpotifyCard.tsx`, `components/admin/InstagramCard.tsx`, `components/admin/RunsTable.tsx`.
 
-- [ ] **Step 1:** Apply the three blocks: `ERROR_TEXT` (`red.700` light, `red.500` dark) at the four `color="red.500"` call sites; the long-error edits in `RunsTable.tsx` and `InstagramCard.tsx`; `<CloseButton size="sm" disabled={busy === "import"} />`.
-- [ ] **Step 2 (plan's addition):** `git grep -n -E "from [\"']\.\./\.\./(lib|pages)" components/admin | grep -v -E "lib/admin/(format|messages|client|limits)|lib/fetcher"`. Expected: no output (the client/server split holds).
-- [ ] **Step 3:** Full checks. Add to the final report: "check /admin on production after deploy: error text colour in light mode, a long run error on a phone, Close disabled during an import".
-- [ ] **Step 4:** Commit: `Fix admin error contrast, long run errors on phones, and Close during an import`.
+- [x] **Step 1:** Apply the three blocks: `ERROR_TEXT` (`red.700` light, `red.500` dark) at the four `color="red.500"` call sites; the long-error edits in `RunsTable.tsx` and `InstagramCard.tsx`; `<CloseButton size="sm" disabled={busy === "import"} />`.
+- [x] **Step 2 (plan's addition):** `git grep -n -E "from [\"']\.\./\.\./(lib|pages)" components/admin | grep -v -E "lib/admin/(format|messages|client|limits)|lib/fetcher"`. Expected: no output (the client/server split holds).
+- [x] **Step 3:** Full checks. Add to the final report: "check /admin on production after deploy: error text colour in light mode, a long run error on a phone, Close disabled during an import".
+- [x] **Step 4:** Commit: `Fix admin error contrast, long run errors on phones, and Close during an import`.
 
 **Phase 5 review (Opus):** read the whole phase diff against the UD blocks and AGENTS.md's desktop contracts, then exercise `/projects` end to end at 1280 px and 375 px, light and dark, with and without reduced motion.
 
