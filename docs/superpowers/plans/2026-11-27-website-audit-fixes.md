@@ -209,9 +209,9 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` "Shared values" (the `components/theme.ts` listing) and UP-12. **Model:** Sonnet. **Files:** Create `components/theme.ts`. Modify `components/ui/provider.tsx`.
 
-- [ ] **Step 1:** Create `components/theme.ts` with the listed content and pass `system` to the provider as the block shows.
-- [ ] **Step 2:** Run the block's checks: in light mode a focused sidebar button's ring is gray.500 (`#71717a`); dark mode is unchanged (gray.400); a blue-palette control's ring is unchanged; `/`, `/projects` and `/stats` look the same otherwise.
-- [ ] **Step 3:** Full checks, then commit: `Raise the light-mode focus ring to 3:1`.
+- [x] **Step 1:** Create `components/theme.ts` with the listed content and pass `system` to the provider as the block shows.
+- [x] **Step 2:** Run the block's checks: in light mode a focused sidebar button's ring is gray.500 (`#71717a`); dark mode is unchanged (gray.400); a blue-palette control's ring is unchanged; `/`, `/projects` and `/stats` look the same otherwise.
+- [x] **Step 3:** Full checks, then commit: `Raise the light-mode focus ring to 3:1`.
 
 ### Task 16: Landmarks, skip link and current page (UP-5, shell parts)
 
