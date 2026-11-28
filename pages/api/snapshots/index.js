@@ -1,43 +1,5 @@
 import { getDbPool } from "../../../lib/db";
-import { SNAPSHOTS_CACHE_HEADER, UUID_REGEX, clampInt, rejectUnlessGet, toSnapshotPost } from "../../../lib/snapshots";
-
-function encodeCursor(cursor) {
-  return Buffer.from(JSON.stringify(cursor), "utf8").toString("base64url");
-}
-
-function decodeCursor(rawCursor) {
-  if (!rawCursor) {
-    return null;
-  }
-
-  try {
-    const decodedText = Buffer.from(String(rawCursor), "base64url").toString("utf8");
-    const decoded = JSON.parse(decodedText);
-
-    if (!decoded || typeof decoded !== "object") {
-      return null;
-    }
-
-    if (typeof decoded.id !== "string" || typeof decoded.postedAt !== "string") {
-      return null;
-    }
-    if (!UUID_REGEX.test(decoded.id)) {
-      return null;
-    }
-
-    const postedAtDate = new Date(decoded.postedAt);
-    if (Number.isNaN(postedAtDate.getTime())) {
-      return null;
-    }
-
-    return {
-      id: decoded.id,
-      postedAt: postedAtDate.toISOString(),
-    };
-  } catch {
-    return null;
-  }
-}
+import { SNAPSHOTS_CACHE_HEADER, clampInt, decodeCursor, encodeCursor, rejectUnlessGet, toSnapshotPost } from "../../../lib/snapshots";
 
 export default async function handler(req, res) {
   if (rejectUnlessGet(req, res)) return;

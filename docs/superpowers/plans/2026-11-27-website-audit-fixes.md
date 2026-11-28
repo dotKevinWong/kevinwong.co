@@ -71,10 +71,10 @@
 
 **Spec:** `verify-code.md` RM-9. **Model:** Opus (parses untrusted input on a public route). **Files:** Modify `lib/snapshots.js`, `pages/api/snapshots/index.js`, `tests/snapshots.test.mjs`.
 
-- [ ] **Step 1:** Add the block's four tests to `tests/snapshots.test.mjs` (`encodeCursor`, the `decodeCursor` round trip, `decodeCursor` returning null for junk, and `clampInt`), importing `clampInt`, `decodeCursor` and `encodeCursor` from `lib/snapshots.js`. Run `node --test tests/snapshots.test.mjs`. Expected: the whole file FAILS (a missing named import).
-- [ ] **Step 2:** Move both functions byte for byte into `lib/snapshots.js` and import them in the route, as the block specifies. Also drop `export` from `UUID_REGEX` in `lib/snapshots.js` (no importer is left).
-- [ ] **Step 3:** `node --test tests/snapshots.test.mjs` passes. Integration suite (if available): the `snapshots-route` file is unchanged and green.
-- [ ] **Step 4:** Full checks, then commit: `Move the snapshots cursor helpers into lib/snapshots.js and unit-test them`.
+- [x] **Step 1:** Add the block's four tests to `tests/snapshots.test.mjs` (`encodeCursor`, the `decodeCursor` round trip, `decodeCursor` returning null for junk, and `clampInt`), importing `clampInt`, `decodeCursor` and `encodeCursor` from `lib/snapshots.js`. Run `node --test tests/snapshots.test.mjs`. Expected: the whole file FAILS (a missing named import).
+- [x] **Step 2:** Move both functions byte for byte into `lib/snapshots.js` and import them in the route, as the block specifies. Also drop `export` from `UUID_REGEX` in `lib/snapshots.js` (no importer is left).
+- [x] **Step 3:** `node --test tests/snapshots.test.mjs` passes. Integration suite (if available): the `snapshots-route` file is unchanged and green.
+- [x] **Step 4:** Full checks, then commit: `Move the snapshots cursor helpers into lib/snapshots.js and unit-test them`.
 
 **Phase 1 review:** one Sonnet reviewer per task. No separate phase review (two small tasks).
 
