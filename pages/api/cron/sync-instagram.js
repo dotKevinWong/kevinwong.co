@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { syncInstagram } from "../../../lib/instagram-sync";
-import { describeError } from "../../../lib/redact";
+import { describeError, redact } from "../../../lib/redact";
 import { InstagramReauthRequiredError } from "../../../lib/instagram";
 
 export const config = {
@@ -64,22 +64,22 @@ export default async function handler(req, res) {
         `warnings=${summary.warnings.length} errors=${summary.errors.length}`
     );
 
-    // Surface per-post failures in the response as well as the logs; the run as
-    // a whole still succeeded, and tomorrow will retry them.
-    return res.status(200).json(summary);
+    // The body is the summary, redacted: it surfaces per-post failures as well as
+    // the logs (the run as a whole still succeeded, and tomorrow will retry them).
+    return res.status(200).json(redact(summary));
   } catch (error) {
     if (error instanceof InstagramReauthRequiredError) {
       // lib/instagram.js has already logged what to do and marked the token dead
       // so no further API calls are attempted until a new one is seeded.
       return res.status(503).json({
         error: "Instagram re-authorization required",
-        detail: error.message,
+        detail: redact(String(error?.message ?? "")),
       });
     }
 
     // Name, code and message, redacted: an Error object would also print a pg
     // error's fields and the stack.
     console.error("[cron/sync-instagram] failed:", describeError(error));
-    return res.status(500).json({ error: "Sync failed", detail: error.message });
+    return res.status(500).json({ error: "Sync failed", detail: redact(String(error?.message ?? "")) });
   }
 }

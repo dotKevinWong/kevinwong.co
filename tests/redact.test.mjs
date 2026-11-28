@@ -162,6 +162,32 @@ test("redact leaves an outcome code under a code key alone", () => {
   assert.equal(redact('{"code":"wrong_account"}'), '{"code":"wrong_account"}');
 });
 
+test("redact leaves a dry-run summary readable", () => {
+  // README step 7 reads "blob":"ok" and "resize":"ok (sharp …, libvips …)" from the cron's dry-run body, and
+  // TODO.md reads code=100 in its errors and detail: the cron route redacts that body, so these must survive.
+  const summary = {
+    dryRun: true,
+    startDate: "2022-01-01T00:00:00.000Z",
+    fetched: 25,
+    alreadyPresent: 24,
+    skipped: [{ id: "C0ldPost1", reason: "before start date" }],
+    inserted: [{
+      shortcode: "DAbCdEfGhIj",
+      postedAt: "2026-11-20T18:04:11.000Z",
+      mediaCount: 3,
+      caption: "Golden hour on the harbour 🌅 #sydney",
+      dryRun: true,
+    }],
+    uploads: 0,
+    deferred: 0,
+    warnings: [{ id: "DAbCdEfGhIj slide 2", warning: "could not read webp dimensions; frame will be square" }],
+    errors: [{ id: "DAbCdEfGhIj", error: "[instagram] HTTP 400 code=100 type=OAuthException: Tried accessing nonexisting field (caption)" }],
+    blob: "ok",
+    resize: "ok (sharp 0.34.5, libvips 8.17.3)",
+  };
+  assert.deepEqual(redact(summary), summary);
+});
+
 test("describeError gives the name, the code and the message, never pg's detail", () => {
   const error = Object.assign(new Error("connect ECONNREFUSED 127.0.0.1:55432"), {
     code: "ECONNREFUSED",

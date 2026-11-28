@@ -109,11 +109,11 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-security.md` SEC-1. **Model:** Opus. **Review:** two independent reviewers (one Opus). **Files:** Modify `pages/api/cron/sync-instagram.js`, `tests/integration/cron-sync-instagram.test.mjs`, `tests/redact.test.mjs` (plan's addition).
 
-- [ ] **Step 1 (Review Focus 2, plan's addition: an extra pin beyond the block, keep it):** Add a unit test to `tests/redact.test.mjs`, "redact leaves a dry-run summary readable": build a summary object from the README's dry-run example (the `"blob":"ok"` and `"resize":"ok (sharp …)"` fields) plus an error string containing `code=100`; assert `redact(summary)` deep-equals `summary`. Run it. Expected: PASS today (it pins what the fix relies on).
-- [ ] **Step 2:** Change the integration test's expected `detail` and comments as the block says, and add its `assert.ok(!JSON.stringify(res.body).includes("IGQVJsecretvalue123"))`. Run the integration suite. Expected: the cron file FAILS.
-- [ ] **Step 3:** Make the block's three edits in the route (import `redact`; redact the 200 body; redact both `detail` values).
-- [ ] **Step 4:** Integration suite green (cron file 2 of 2). Full checks. If Docker is not available, the cron file skips and proves nothing: mark the task "integration not run" and put "Kevin: run `npm run db:test -- reset && npm run test:integration`" in the final report.
-- [ ] **Step 5:** Commit: `Redact the cron route's response body like its log line`.
+- [x] **Step 1 (Review Focus 2, plan's addition: an extra pin beyond the block, keep it):** Add a unit test to `tests/redact.test.mjs`, "redact leaves a dry-run summary readable": build a summary object from the README's dry-run example (the `"blob":"ok"` and `"resize":"ok (sharp …)"` fields) plus an error string containing `code=100`; assert `redact(summary)` deep-equals `summary`. Run it. Expected: PASS today (it pins what the fix relies on).
+- [x] **Step 2:** Change the integration test's expected `detail` and comments as the block says, and add its `assert.ok(!JSON.stringify(res.body).includes("IGQVJsecretvalue123"))`. Run the integration suite. Expected: the cron file FAILS.
+- [x] **Step 3:** Make the block's three edits in the route (import `redact`; redact the 200 body; redact both `detail` values).
+- [x] **Step 4:** Integration suite green (cron file 2 of 2). Full checks. If Docker is not available, the cron file skips and proves nothing: mark the task "integration not run" and put "Kevin: run `npm run db:test -- reset && npm run test:integration`" in the final report.
+- [x] **Step 5:** Commit: `Redact the cron route's response body like its log line`.
 
 ### Task 6: Close the unused image optimizer (SEC-3)
 

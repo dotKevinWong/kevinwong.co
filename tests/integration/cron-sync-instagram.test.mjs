@@ -43,9 +43,10 @@ describe("the Instagram sync cron route (integration)", { skip: db.skip }, () =>
     const errors = t.mock.method(console, "error", () => {});
     const res = await runCron();
     assert.equal(res.statusCode, 500);
-    // The response body is unchanged: its detail is still the raw message.
+    // The response body is redacted like the log line.
     assert.deepEqual(res.body, { error: "Sync failed",
-      detail: "[instagram] HTTP 500 code=2 type=OAuthException: Bad request for access_token=IGQVJsecretvalue123" });
+      detail: "[instagram] HTTP 500 code=2 type=OAuthException: Bad request for access_token=[redacted]" });
+    assert.ok(!JSON.stringify(res.body).includes("IGQVJsecretvalue123"));
     assert.deepEqual(routeLines(errors), [[
       "[cron/sync-instagram] failed:",
       "Error: [instagram] HTTP 500 code=2 type=OAuthException: Bad request for access_token=[redacted]",
@@ -60,7 +61,7 @@ describe("the Instagram sync cron route (integration)", { skip: db.skip }, () =>
     const errors = t.mock.method(console, "error", () => {});
     const res = await runCron();
     assert.equal(res.statusCode, 500);
-    assert.deepEqual(res.body, { error: "Sync failed", detail: "" }); // unchanged: the raw, empty message
+    assert.deepEqual(res.body, { error: "Sync failed", detail: "" }); // the empty message
     assert.deepEqual(routeLines(errors), [["[cron/sync-instagram] failed:", "AggregateError [ECONNREFUSED]: AggregateError"]]);
   });
 });
