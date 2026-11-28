@@ -6,16 +6,16 @@ import { CloseGlyph, MinimizeGlyph, ZoomGlyph } from "./icons";
 import {
   clampFrame,
   isVisible,
-  MENUBAR_H,
+  resizeFrame,
   type Bounds,
   type Frame,
   type RectLike,
+  type ResizeDir,
   type Win,
   type WMAction,
 } from "./windowManager";
 import { cx } from "./util";
 
-type ResizeDir = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 const RESIZE_DIRS: ResizeDir[] = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
 
 /** A transform that maps `from` (the window's own rect) onto `to`, with a 0 0 origin. */
@@ -197,26 +197,7 @@ export const Window = ({
     e.preventDefault();
     e.stopPropagation();
     const s = win.frame;
-    track(
-      e.currentTarget,
-      e.pointerId,
-      (dx, dy) => {
-        let { x, y, w, h } = s;
-        if (dir.includes("e")) w = Math.min(Math.max(minSize.w, s.w + dx), bounds.w - s.x);
-        if (dir.includes("s")) h = Math.min(Math.max(minSize.h, s.h + dy), bounds.h - s.y);
-        if (dir.includes("w")) {
-          w = Math.max(minSize.w, s.w - dx);
-          x = s.x + s.w - w;
-        }
-        if (dir.includes("n")) {
-          h = Math.max(minSize.h, Math.min(s.h - dy, s.y + s.h - MENUBAR_H));
-          y = s.y + s.h - h;
-        }
-        return { x, y, w, h };
-      },
-      e.clientX,
-      e.clientY,
-    );
+    track(e.currentTarget, e.pointerId, (dx, dy) => resizeFrame(dir, s, dx, dy, bounds, minSize), e.clientX, e.clientY);
   };
 
   const close = () => dispatch({ type: "close", id, animate });

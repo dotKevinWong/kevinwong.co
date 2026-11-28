@@ -6,7 +6,7 @@ export type { AppId };
 
 /** Mirrors `--mac-menubar-h` in Desktop.module.css; change both together. */
 export const MENUBAR_H = 24;
-/** Space kept clear above the bottom edge for the Dock when zooming windows. */
+/** Space kept clear for the Dock when zooming windows: .dock's bottom (6) + padding (5 + 9) + --dock-icon (50) + an 8px gap. Mirrors Desktop.module.css; change both together. */
 const DOCK_RESERVE = 78;
 
 export type FinderLocation = "root" | ProjectId;
@@ -96,7 +96,40 @@ export const zoomFrame = (bounds: Bounds): Frame => ({
   h: Math.max(240, bounds.h - MENUBAR_H - DOCK_RESERVE),
 });
 
+export type ResizeDir = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
+
+/** The frame a resize from `dir` gives after the pointer moved by (dx, dy) from frame `s`. */
+export const resizeFrame = (dir: ResizeDir, s: Frame, dx: number, dy: number, bounds: Bounds, minSize: { w: number; h: number }): Frame => {
+  let { x, y, w, h } = s;
+  if (dir.includes("e")) w = Math.min(Math.max(minSize.w, s.w + dx), bounds.w - s.x);
+  if (dir.includes("s")) h = Math.min(Math.max(minSize.h, s.h + dy), bounds.h - s.y);
+  if (dir.includes("w")) {
+    w = Math.max(minSize.w, Math.min(s.w - dx, Math.max(s.w, s.x + s.w)));
+    x = s.x + s.w - w;
+  }
+  if (dir.includes("n")) {
+    h = Math.max(minSize.h, Math.min(s.h - dy, s.y + s.h - MENUBAR_H));
+    y = s.y + s.h - h;
+  }
+  return { x, y, w, h };
+};
+
 export const isVisible = (w: Win) => !w.minimized && w.phase !== "minimizing" && w.phase !== "closing";
+
+/** On its way to the Dock or already there: bring it back with `restore`, not `focus`. */
+export const isRestorable = (w: Win) => w.minimized || w.phase === "minimizing";
+
+/** What the Dock does for an app: focus its frontmost visible window, else restore the most recently minimized one. Null means launch. */
+export const pickWindowToActivate = (state: WMState, app: AppId): { action: "focus" | "restore"; id: string } | null => {
+  const wins = state.order
+    .map((id) => state.wins.find((w) => w.id === id)!)
+    .filter((w) => w.app === app && w.phase !== "closing");
+  const visible = wins.filter(isVisible);
+  if (visible.length) return { action: "focus", id: visible[visible.length - 1].id };
+  const seq = (w: Win) => w.minimizedSeq ?? Number.MAX_SAFE_INTEGER; // still minimizing = the newest
+  const hidden = wins.filter(isRestorable).sort((a, b) => seq(b) - seq(a));
+  return hidden.length ? { action: "restore", id: hidden[0].id } : null;
+};
 
 const topVisible = (state: WMState, exclude?: string) => {
   for (let i = state.order.length - 1; i >= 0; i--) {

@@ -96,8 +96,9 @@ docs/superpowers/  historic plans and specs for the admin panel (read-only histo
   `data-dock-drop`, `data-dock-thumb`, `data-dock-preview`, `data-drag-region`, `data-no-drag`
   and `data-focus-handoff`.
 - JS constants mirror CSS values: `MENUBAR_H` = `--mac-menubar-h`, the Dock
-  ICON/SLOT/SEPARATOR/PADDING values = the Dock CSS, and `ICON_W` = `.icon` width. Change both
-  sides together.
+  ICON/SLOT/SEPARATOR/PADDING values = the Dock CSS, `DOCK_RESERVE` = `.dock` bottom + vertical
+  padding + icon + 8, and `ICON_W` = `.icon` width. Change both sides together.
+- windowManager.ts imports nothing but types and `./util`, so tests can load it.
 - `lib/macos.ts` (server only, getStaticProps) reads the Apple RSS feed and SOFA, and never goes
   below `FALLBACK_MACOS`. A background ISR refresh throws when SOFA fails, so the last good
   page stays live.

@@ -18,7 +18,9 @@ import { Window } from "./Window";
 import {
   defaultFrame,
   initialWMState,
+  isRestorable,
   isVisible,
+  pickWindowToActivate,
   wmReducer,
   zoomFrame,
   type Bounds,
@@ -80,11 +82,9 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
 
   /** Brings an app forward: focus a visible window, else restore a minimized one, else launch. */
   const activate = (app: AppId) => {
-    const wins = ordered.filter((w) => w.app === app && w.phase !== "closing");
-    const visible = wins.filter(isVisible);
-    if (visible.length) return dispatch({ type: "focus", id: visible[visible.length - 1].id });
-    const minimized = wins.filter((w) => w.minimized).sort((a, b) => (b.minimizedSeq ?? 0) - (a.minimizedSeq ?? 0));
-    if (minimized.length) return restore(minimized[0].id);
+    const pick = pickWindowToActivate(wm, app);
+    if (pick?.action === "focus") return dispatch({ type: "focus", id: pick.id });
+    if (pick) return restore(pick.id);
     if (app !== "finder" && animate) setBouncing(app);
     openWindow(app);
   };
@@ -97,7 +97,7 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
     }
     const existing = ordered.findLast((w) => w.app === "finder" && w.phase !== "closing" && w.history[w.index] === id);
     if (!existing) return openWindow("finder", id);
-    if (existing.minimized) restore(existing.id);
+    if (isRestorable(existing)) restore(existing.id);
     else dispatch({ type: "focus", id: existing.id });
   };
 

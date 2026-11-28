@@ -1024,7 +1024,9 @@
 
 .dock {
   /* Mirrored in Dock.tsx: ICON = 50, SLOT = ICON + 4 (the 2px side margins of
-     .dockItem), PADDING = 5 (the side padding below). Change both together. */
+     .dockItem), PADDING = 5 (the side padding below). Change both together.
+     bottom, the vertical padding and --dock-icon also add up to DOCK_RESERVE (78)
+     in windowManager.ts. */
   --dock-icon: 50px;
 
   position: absolute;
