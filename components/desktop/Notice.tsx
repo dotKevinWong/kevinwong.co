@@ -3,7 +3,7 @@ import { CloseGlyph } from "./icons";
 
 /** A macOS notification banner. */
 export const Notice = ({ title, body, icon, onDismiss }: { title: string; body: string; icon: string; onDismiss: () => void }) => (
-  <div className={styles.notice} role="status" onClick={onDismiss}>
+  <div className={styles.notice} onClick={onDismiss}>
     <button type="button" className={styles.noticeClose} aria-label="Dismiss notification" onClick={onDismiss}>
       <CloseGlyph />
     </button>

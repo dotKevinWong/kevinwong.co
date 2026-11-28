@@ -289,11 +289,11 @@ The desktop has no automated tests apart from what Task 22 adds. Every task ends
 
 **Spec:** `verify-ui-desktop-admin.md` UD-1 (the corrected fix: an explicit focus request, not the opening phase) and UD-11. **After Task 22.** **Model:** Opus. **Files:** Modify `components/desktop/Desktop.tsx`, `components/desktop/hooks.ts`, `components/desktop/Notice.tsx`, `components/desktop/Desktop.module.css`.
 
-- [ ] **Step 1:** Apply UD-1 as the block gives it: `requestFocus()` in every `activate` branch and in the windowed branches of `openProject`, never in `Window`'s own dispatches; `useKeyWindowFocus(wm, rootRef, focusRequest)`. Tip text: D7's wording if yes, else unchanged.
-- [ ] **Step 2:** Apply UD-11 (live region always mounted, `.srOnly`, `role="status"` removed from `Notice`).
-- [ ] **Step 3:** Run UD-1's and UD-11's regression checks by hand in full (they include: Return on a folder and on a Dock button puts focus inside the window; the next Tab reaches the window's Close button; Enter on an already-open app's Dock button moves focus back into its window; a mouse click shows no focus ring; restoring from a Dock thumbnail focuses the window; closing the last window sends focus to the desktop; crossing 64em with a window focused throws nothing; the tip still shows, dismisses and hides after 15 s).
-- [ ] **Step 4 (Review Focus 5):** Repeat the keyboard-open cases with reduced motion. At 375 px: `?app=` opens and Back closes, unchanged.
-- [ ] **Step 5:** Full checks, then commit: `Move focus into a window opened from the keyboard; fix the tip's live region`.
+- [x] **Step 1:** Apply UD-1 as the block gives it: `requestFocus()` in every `activate` branch and in the windowed branches of `openProject`, never in `Window`'s own dispatches; `useKeyWindowFocus(wm, rootRef, focusRequest)`. Tip text: D7's wording if yes, else unchanged.
+- [x] **Step 2:** Apply UD-11 (live region always mounted, `.srOnly`, `role="status"` removed from `Notice`).
+- [x] **Step 3:** Run UD-1's and UD-11's regression checks by hand in full (they include: Return on a folder and on a Dock button puts focus inside the window; the next Tab reaches the window's Close button; Enter on an already-open app's Dock button moves focus back into its window; a mouse click shows no focus ring; restoring from a Dock thumbnail focuses the window; closing the last window sends focus to the desktop; crossing 64em with a window focused throws nothing; the tip still shows, dismisses and hides after 15 s).
+- [x] **Step 4 (Review Focus 5):** Repeat the keyboard-open cases with reduced motion. At 375 px: `?app=` opens and Back closes, unchanged.
+- [x] **Step 5:** Full checks, then commit: `Move focus into a window opened from the keyboard; fix the tip's live region`.
 
 ### Task 24: Keep window sizes across a small-screen visit (UD-5)
 

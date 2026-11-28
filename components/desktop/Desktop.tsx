@@ -63,12 +63,17 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
   }, []);
 
   const { tip, dismissTip } = useTipBanner();
+  const tipText = windowed
+    ? "Double-click a folder, or select it and press Return, to open a project."
+    : "Tap a folder to open a project.";
 
   /* ─── Windows (large screens) ─── */
 
   const ordered = wm.order.map((id) => wm.wins.find((w) => w.id === id)!);
 
-  useKeyWindowFocus(wm, rootRef);
+  // Bumped only by the Dock and desktop-folder paths, never by a window's own pointer or Tab focus.
+  const [focusRequest, requestFocus] = useReducer((n: number) => n + 1, 0);
+  useKeyWindowFocus(wm, rootRef, focusRequest);
 
   const openWindow = (app: AppId, location?: ProjectId) => {
     if (!bounds) return;
@@ -83,6 +88,7 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
   /** Brings an app forward: focus a visible window, else restore a minimized one, else launch. */
   const activate = (app: AppId) => {
     const pick = pickWindowToActivate(wm, app);
+    requestFocus();
     if (pick?.action === "focus") return dispatch({ type: "focus", id: pick.id });
     if (pick) return restore(pick.id);
     if (app !== "finder" && animate) setBouncing(app);
@@ -96,6 +102,7 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
       return;
     }
     const existing = ordered.findLast((w) => w.app === "finder" && w.phase !== "closing" && w.history[w.index] === id);
+    requestFocus();
     if (!existing) return openWindow("finder", id);
     if (isRestorable(existing)) restore(existing.id);
     else dispatch({ type: "focus", id: existing.id });
@@ -199,18 +206,18 @@ export const Desktop = ({ macos }: { macos: MacOSRelease }) => {
         bouncing={bouncing}
         magnify={windowed}
         onLaunch={(app) => (windowed ? activate(app) : openScreen(app))}
-        onRestore={restore}
+        onRestore={(id, from) => {
+          requestFocus();
+          restore(id, from);
+        }}
         onBounceEnd={() => setBouncing(null)}
       />
 
-      {tip === "shown" && (
-        <Notice
-          title="Finder"
-          icon={APPS.finder.icon}
-          body={windowed ? "Double-click a folder to open a project." : "Tap a folder to open a project."}
-          onDismiss={dismissTip}
-        />
-      )}
+      {/* Always mounted, so screen readers announce the tip when it arrives. */}
+      <div role="status" className={styles.srOnly}>
+        {tip === "shown" ? tipText : ""}
+      </div>
+      {tip === "shown" && <Notice title="Finder" icon={APPS.finder.icon} body={tipText} onDismiss={dismissTip} />}
 
       <AppScreen app={screenApp} macos={macos} onBack={closeScreen} />
     </div>

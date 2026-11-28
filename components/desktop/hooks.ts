@@ -112,23 +112,34 @@ const handOffFocus = (el: HTMLElement) => {
 };
 
 /**
- * When the key window changes because the focused control went away (its
- * window closed or minimized, or its Dock preview was restored), focus moves
- * to the window now in front, or to the desktop, instead of dropping to <body>.
+ * Moves keyboard focus with the key window. A window opened, restored or
+ * brought forward from the Dock or a desktop folder (an explicit
+ * `focusRequest` bump) takes focus, as on macOS. And when the key window
+ * changes because the focused control went away (its window closed or
+ * minimized, or its Dock preview was restored), focus moves to the window now
+ * in front, or to the desktop, instead of dropping to <body>.
  */
-export const useKeyWindowFocus = (wm: WMState, rootRef: RefObject<HTMLElement | null>) => {
+export const useKeyWindowFocus = (wm: WMState, rootRef: RefObject<HTMLElement | null>, focusRequest: number) => {
   const lastActive = useRef(wm.active);
+  const lastRequest = useRef(focusRequest);
   useEffect(() => {
     const prev = lastActive.current;
     lastActive.current = wm.active;
-    if (prev === wm.active) return;
+    const requested = lastRequest.current !== focusRequest;
+    lastRequest.current = focusRequest;
+    if (prev === wm.active && !requested) return;
     const focused = document.activeElement;
+    const next = wm.active ? rootRef.current?.querySelector<HTMLElement>(`[data-window-id="${CSS.escape(wm.active)}"]`) : null;
+    // Opened, restored or brought forward from the Dock or a desktop folder: the key window takes focus, as on macOS.
+    if (requested && next) {
+      if (!next.contains(focused)) handOffFocus(next);
+      return;
+    }
     const holder = focused?.closest<HTMLElement>("[data-window-id]")?.dataset.windowId;
     const stranded =
       !focused || focused === document.body || (holder !== undefined && !wm.wins.some((w) => w.id === holder && isVisible(w)));
     if (!stranded) return;
-    const next = wm.active ? rootRef.current?.querySelector<HTMLElement>(`[data-window-id="${CSS.escape(wm.active)}"]`) : null;
     const target = next ?? rootRef.current;
     if (target) handOffFocus(target);
-  }, [wm.active, wm.wins, rootRef]);
+  }, [wm.active, wm.wins, rootRef, focusRequest]);
 };
