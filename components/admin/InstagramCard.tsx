@@ -23,9 +23,13 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
     const { token, lastCron, lease, library, limits } = instagram;
     const a = panelAvailability(instagram.panel, generatedAt, limits);
     const [busy, setBusy] = useState<null | "check" | "import">(null);
-    const [checkResult, setCheckResult] = useState<SyncResult | null>(null);
+    const [checkResult, setCheckResult] = useState<{ result: SyncResult; libraryPosts: number } | null>(null);
     const [notice, setNotice] = useState<Notice | null>(null);
     const [confirmOpen, setConfirmOpen] = useState(false);
+    // Posts only change through an import (cron or panel), so a changed count means the Check result is stale. This
+    // compares props, not a clock, so the render stays the same on the server and in the browser.
+    if (checkResult && busy === null && checkResult.libraryPosts !== library.posts) { setCheckResult(null); setConfirmOpen(false); }
+    const check = checkResult?.result ?? null;
     // A successful import unmounts the dialog and the button that opened it, so focus moves to the result instead
     // of falling back to the page.
     const noticeRef = useRef<HTMLDivElement>(null);
@@ -36,7 +40,7 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
         noticeRef.current?.focus();
     }, [notice]);
     // A Check whose Blob or resizer check failed doesn't offer Import: the import would fail on it.
-    const checkAllowsImport = checkResult ? checkNotice(checkResult).importAllowed : false;
+    const checkAllowsImport = check ? checkNotice(check).importAllowed : false;
 
     const uploadsPalette = instagram.uploads30d >= limits.cronCeiling ? "red"
         : instagram.uploads30d >= limits.panelCeiling ? "orange" : "green";
@@ -53,7 +57,7 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
         if (result.ok && result.body) {
             if (dryRun) {
                 const { status, text } = checkNotice(result.body);
-                setCheckResult(result.body); setNotice({ status, text });
+                setCheckResult({ result: result.body, libraryPosts: library.posts }); setNotice({ status, text });
             } else {
                 focusNotice.current = true;
                 setCheckResult(null); setConfirmOpen(false);
@@ -153,11 +157,11 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
                     </Alert.Root>
                 )}
 
-                {checkResult && (
+                {check && (
                     <>
-                        {checkResult.posts.length > 0 && (
+                        {check.posts.length > 0 && (
                             <List.Root unstyled gap="1">
-                                {checkResult.posts.slice(0, LISTED_POSTS).map((p) => (
+                                {check.posts.slice(0, LISTED_POSTS).map((p) => (
                                     <List.Item key={p.shortcode}>
                                         <Flex gap="2" wrap="wrap" align="baseline">
                                             <Text>{formatDate(p.postedAt)}</Text>
@@ -167,21 +171,21 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
                                         </Flex>
                                     </List.Item>
                                 ))}
-                                {checkResult.posts.length > LISTED_POSTS && (
-                                    <List.Item><Text color="fg.muted">{`and ${checkResult.posts.length - LISTED_POSTS} more`}</Text></List.Item>
+                                {check.posts.length > LISTED_POSTS && (
+                                    <List.Item><Text color="fg.muted">{`and ${check.posts.length - LISTED_POSTS} more`}</Text></List.Item>
                                 )}
                             </List.Root>
                         )}
                         {/* Every dry run reports both, with or without posts: Step 14 of the Deploy B runbook reads them as
                             the proof that Blob and sharp work in the deployed function. */}
-                        {checkResult.blob && <Text color="fg.muted" fontSize="sm">{`Blob: ${checkResult.blob}`}</Text>}
-                        {checkResult.resize && <Text color="fg.muted" fontSize="sm">{`Resize: ${checkResult.resize}`}</Text>}
+                        {check.blob && <Text color="fg.muted" fontSize="sm">{`Blob: ${check.blob}`}</Text>}
+                        {check.resize && <Text color="fg.muted" fontSize="sm">{`Resize: ${check.resize}`}</Text>}
 
-                        {checkResult.posts.length > 0 && (
+                        {check.posts.length > 0 && (
                             <>
                                 <Button colorPalette="blue" alignSelf="flex-start" onClick={() => setConfirmOpen(true)}
                                     disabled={!a.canImport || !checkAllowsImport || busy !== null}>
-                                    Import {plural(checkResult.posts.length, "post", "posts")}
+                                    Import {plural(check.posts.length, "post", "posts")}
                                 </Button>
                                 <Dialog.Root role="alertdialog" open={confirmOpen} onOpenChange={(e) => setConfirmOpen(e.open)}
                                     closeOnInteractOutside={busy !== "import"} closeOnEscape={busy !== "import"}
@@ -191,13 +195,13 @@ export const InstagramCard = ({ instagram, generatedAt, onChanged, onSignedOut }
                                         <Dialog.Positioner>
                                             <Dialog.Content>
                                                 <Dialog.Header>
-                                                    <Dialog.Title>Import {plural(checkResult.posts.length, "post", "posts")}?</Dialog.Title>
+                                                    <Dialog.Title>Import {plural(check.posts.length, "post", "posts")}?</Dialog.Title>
                                                 </Dialog.Header>
                                                 <Dialog.Body>
                                                     {/* The dialog's aria-describedby points here. */}
                                                     <Dialog.Description asChild>
                                                         <Box>
-                                                            <Text>{importConfirmText(checkResult, instagram)}</Text>
+                                                            <Text>{importConfirmText(check, instagram)}</Text>
                                                             <Text mt="2">
                                                                 Posts that appeared since the check are included, within the same 25-upload cap.
                                                             </Text>

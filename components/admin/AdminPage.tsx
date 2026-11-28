@@ -56,7 +56,7 @@ export const AdminPage = ({ owner, initialStatus, flash }: AdminPageProps) => {
     }
 
     return (
-        <Box as="section" p="6" overflow="auto">
+        <Box as="section" p={{ base: "4", md: "6" }} overflow="auto">
             <Flex justify="space-between" align="center" wrap="wrap" gap="4" mb="6">
                 <Heading as="h1" size="2xl">Admin</Heading>
                 <HStack gap="3">
@@ -94,7 +94,7 @@ export const AdminPage = ({ owner, initialStatus, flash }: AdminPageProps) => {
                 </Alert.Root>
             )}
             {banner === "loading" && (
-                <Flex align="center" gap={3} role="status"><Spinner size="sm" /><Text>Loading status…</Text></Flex>
+                <Flex align="center" gap={3} mb="4" role="status"><Spinner size="sm" /><Text>Loading status…</Text></Flex>
             )}
             {banner === "refresh_failed" && data && (
                 <Alert.Root status="warning" role="status" mb="4">
