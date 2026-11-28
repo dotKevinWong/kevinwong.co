@@ -1,7 +1,10 @@
+import { rejectUncacheable } from "../../lib/api-guard";
 import { describeError } from "../../lib/redact";
 import { getTopTracks } from "../../lib/spotify";
 
-export default async function handler(_, res) {
+export default async function handler(req, res) {
+  if (rejectUncacheable(req, res)) return;
+
   let response;
 
   try {
@@ -43,9 +46,8 @@ export default async function handler(_, res) {
     return res.status(200).json({ is_working: false });
   }
 
-    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=86400");
-    return res.status(200).json({
-        tracks,
-    });
-
+  res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=86400");
+  return res.status(200).json({
+    tracks,
+  });
 }

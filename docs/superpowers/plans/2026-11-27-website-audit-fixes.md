@@ -99,11 +99,11 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Interfaces:** Produces `rejectUncacheable(req, res, { allowedQuery = [] } = {}): boolean` in `lib/api-guard.js` (no imports). Returns `true` after sending 405 or 400.
 
-- [ ] **Step 1 (Review Focus 1, plan's addition):** `git grep -n -E "api/(toptracks|bookshelf)" -- components pages lib`. Expected callers: `components/TopTracks.tsx` (`useSWR("/api/toptracks", fetcher)`) and `components/pages/Bookshelf.tsx` (`"/api/bookshelf?limit=all"`); the hit in `pages/api/bookshelf.js` is a log prefix. If any other caller sends another key or method, stop and report before writing code.
-- [ ] **Step 2:** Write `tests/api-guard.test.mjs` with the block's three tests. Run it. Expected: FAIL (module missing).
-- [ ] **Step 3:** Create `lib/api-guard.js` with the block's function, and wire it into both routes with the block's `limit` check and `timeout: 10_000`. Do not touch `/api/nowplaying` or `/api/snapshots`.
-- [ ] **Step 4:** `node --test tests/api-guard.test.mjs tests/public-api-logging.test.mjs` passes (the second is Task 3's file: plan's addition). Restart the preview and run the block's three `curl` checks (400, 405, 200). Load `/bookshelf` and `/stats` in the browser: the data or the usual no-env state shows, with no 400 in the network list.
-- [ ] **Step 5:** Full checks, then commit: `Refuse non-GET methods and unknown query keys on the cached API routes`.
+- [x] **Step 1 (Review Focus 1, plan's addition):** `git grep -n -E "api/(toptracks|bookshelf)" -- components pages lib`. Expected callers: `components/TopTracks.tsx` (`useSWR("/api/toptracks", fetcher)`) and `components/pages/Bookshelf.tsx` (`"/api/bookshelf?limit=all"`); the hit in `pages/api/bookshelf.js` is a log prefix. If any other caller sends another key or method, stop and report before writing code.
+- [x] **Step 2:** Write `tests/api-guard.test.mjs` with the block's three tests. Run it. Expected: FAIL (module missing).
+- [x] **Step 3:** Create `lib/api-guard.js` with the block's function, and wire it into both routes with the block's `limit` check and `timeout: 10_000`. Do not touch `/api/nowplaying` or `/api/snapshots`.
+- [x] **Step 4:** `node --test tests/api-guard.test.mjs tests/public-api-logging.test.mjs` passes (the second is Task 3's file: plan's addition). Restart the preview and run the block's three `curl` checks (400, 405, 200). Load `/bookshelf` and `/stats` in the browser: the data or the usual no-env state shows, with no 400 in the network list.
+- [x] **Step 5:** Full checks, then commit: `Refuse non-GET methods and unknown query keys on the cached API routes`.
 
 ### Task 5: Redact the cron route's response body (SEC-1)
 

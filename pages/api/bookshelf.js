@@ -1,7 +1,9 @@
 import Parser from "rss-parser";
+import { rejectUncacheable } from "../../lib/api-guard";
 import { describeError } from "../../lib/redact";
 
 const parser = new Parser({
+  timeout: 10_000,
   customFields: {
     item: [
       ["book_id", "bookId"],
@@ -97,6 +99,9 @@ const resolveLimit = (queryLimit) => {
 };
 
 export default async function handler(req, res) {
+  if (rejectUncacheable(req, res, { allowedQuery: ["limit"] })) return;
+  if (req.query.limit !== undefined && !/^(all|[1-9]\d{0,2})$/.test(String(req.query.limit))) return res.status(400).json({ error: "Bad limit" });
+
   const feedUrl = process.env.GOODREADS_RSS_URL;
 
   if (!feedUrl) {
