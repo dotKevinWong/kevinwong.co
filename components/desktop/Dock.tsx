@@ -109,6 +109,7 @@ const WindowPreview = ({ id, frame }: { id: string; frame: Frame }) => {
 
 const DockItem = ({
   label,
+  ariaLabel,
   scale,
   running,
   bouncing,
@@ -118,6 +119,7 @@ const DockItem = ({
   ...rest
 }: {
   label: string;
+  ariaLabel?: string;
   scale: number;
   running?: boolean;
   bouncing?: boolean;
@@ -139,7 +141,7 @@ const DockItem = ({
       type="button"
       className={styles.dockHit}
       style={{ transform: `scale(${scale})` }}
-      aria-label={label}
+      aria-label={ariaLabel ?? label}
       onClick={onClick}
     />
     <span className={styles.dockTooltip} style={{ bottom: ICON * scale + 14 }} aria-hidden>
@@ -199,6 +201,7 @@ export const Dock = ({
         <DockItem
           key={app}
           label={APPS[app].name}
+          ariaLabel={running.has(app) ? `${APPS[app].name}, running` : undefined}
           scale={scaleAt(i)}
           running={running.has(app)}
           bouncing={bouncing === app}
@@ -216,6 +219,7 @@ export const Dock = ({
         <DockItem
           key={thumb.id}
           label={thumb.title}
+          ariaLabel={`${thumb.title}, minimized`}
           scale={scaleAt(DOCK_APPS.length + i)}
           data-dock-thumb={thumb.id}
           onClick={() => onRestore(thumb.id, dockPreviewRect(thumb.id))}
