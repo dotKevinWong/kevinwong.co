@@ -236,9 +236,9 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-3 and UP-16. **Model:** Sonnet. **Files:** Modify `components/pages/Home.tsx`, `pages/blog/[id].tsx`, `components/Emoji.tsx`, `components/pages/Blog.tsx`.
 
-- [ ] **Step 1:** Apply both blocks' edits. UP-3: Home's six links get `color="fg.info"`, and the MDX link in `pages/blog/[id].tsx` gets `color="fg.info" variant="underline"` (unconditional). Only if D2 is yes, also add `variant="underline"` to the six Home links. UP-16: the `Emoji` alt, the Back link's label, the avatar and the blog card's second link, as given.
-- [ ] **Step 2:** Run both blocks' checks: Home links compute `fg.info` (blue.600 light, blue.300 dark); on `/blog/homebridge` the body links are underlined in both themes; the Back link's accessible name has no emoji text; each blog card exposes one link to assistive tech.
-- [ ] **Step 3:** Full checks, then commit: `Give Home and blog links a passing colour and clean names`.
+- [x] **Step 1:** Apply both blocks' edits. UP-3: Home's six links get `color="fg.info"`, and the MDX link in `pages/blog/[id].tsx` gets `color="fg.info" variant="underline"` (unconditional). Only if D2 is yes, also add `variant="underline"` to the six Home links. UP-16: the `Emoji` alt, the Back link's label, the avatar and the blog card's second link, as given.
+- [x] **Step 2:** Run both blocks' checks: Home links compute `fg.info` (blue.600 light, blue.300 dark); on `/blog/homebridge` the body links are underlined in both themes; the Back link's accessible name has no emoji text; each blog card exposes one link to assistive tech.
+- [x] **Step 3:** Full checks, then commit: `Give Home and blog links a passing colour and clean names`.
 
 ### Task 19: /contact links and buttons (UP-6, UP-13)
 

@@ -19,7 +19,7 @@ export const BlogPage = (props: Blog) => {
                             <Stack gap="16">
                                 <Stack gap="6">
                                     <Link asChild>
-                                        <NextLink href={`/blog/${post.slug}`}>
+                                        <NextLink href={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true">
                                             <Image
                                                 src={post.og_image}
                                                 objectPosition="top"

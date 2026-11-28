@@ -14,8 +14,7 @@ import {
     List,
     ListItem,
     Table,
-    Separator,
-    AvatarGroup
+    Separator
 } from '@chakra-ui/react';
 import type { GetStaticPropsContext, InferGetStaticPropsType } from 'next';
 import Link from 'next/link';
@@ -43,7 +42,7 @@ const components = {
     Stack,
     // Posts use <Link> for external links. A bare next/link <a> inherits the
     // body text color from Chakra's reset, so it wouldn't look like a link.
-    Link: (props: LinkProps) => <ChakraLink color="blue.500" rel="noopener noreferrer" {...props} />,
+    Link: (props: LinkProps) => <ChakraLink color="fg.info" variant="underline" rel="noopener noreferrer" {...props} />,
     List,
     ListItem,
     Table,
@@ -63,7 +62,7 @@ function Post({ source, meta }: PostProps) {
             <Box as="section" p="6" marginTop="2" overflow="auto">
                 <Button asChild colorPalette="blue" marginBottom="4">
                     <Link href="/blog">
-                        <Emoji symbol="backhand-index-pointing-left" label="Backhand Index Pointing Left" />
+                        <Emoji symbol="backhand-index-pointing-left" />
                         Back
                     </Link>
                 </Button>
@@ -71,12 +70,10 @@ function Post({ source, meta }: PostProps) {
 
                     <Heading as="h1">{meta.title}</Heading>
                     <HStack>
-                        <AvatarGroup>
-                            <Avatar.Root size="sm">
-                                <Avatar.Image src={meta.author_avatar} alt={meta.author} />
-                                <Avatar.Fallback name={meta.author} />
-                            </Avatar.Root>
-                        </AvatarGroup>
+                        <Avatar.Root size="sm">
+                            <Avatar.Image src={meta.author_avatar} alt="" />
+                            <Avatar.Fallback name={meta.author} />
+                        </Avatar.Root>
                         <Text>{meta.author} / </Text>
                         <Text>{shortUTCDate(meta.date)}</Text>
                     </HStack>

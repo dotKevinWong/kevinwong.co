@@ -6,7 +6,7 @@ interface EmojiProps {
 }
 
 const Emoji = (props: EmojiProps) => (
-    <Image src={`/emojis/${props.symbol}.png`} alt={props.label} boxSize="16px" marginRight={1} />
+    <Image src={`/emojis/${props.symbol}.png`} alt={props.label ?? ""} boxSize="16px" marginRight={1} />
 );
 
 export default Emoji;

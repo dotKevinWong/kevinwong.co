@@ -26,13 +26,13 @@ export const HomePage = () => {
                 <VStack align="left">
                 <Text>
                     <b>Business Process Consultant</b> at{" "}
-                    <Link color="blue.500" href="https://sap.com" target="_blank" rel="noopener noreferrer">
+                    <Link color="fg.info" variant="underline" href="https://sap.com" target="_blank" rel="noopener noreferrer">
                     <b>SAP</b>
                     </Link>
                 </Text>
                 <Text>
                     <b>Managing Partner</b> at{" "}
-                    <Link color="blue.500" href="https://eienhq.com" target="_blank" rel="noopener noreferrer">
+                    <Link color="fg.info" variant="underline" href="https://eienhq.com" target="_blank" rel="noopener noreferrer">
                     <b>Eien Capital Partners</b>
                     </Link>
                 </Text>
@@ -40,7 +40,7 @@ export const HomePage = () => {
                 <VStack align="left">
                 <Text>
                     <b>Editor-in-Chief</b> at{" "}
-                    <Link color="blue.500" href="https://mocktrialtips.com" target="_blank" rel="noopener noreferrer">
+                    <Link color="fg.info" variant="underline" href="https://mocktrialtips.com" target="_blank" rel="noopener noreferrer">
                     <b>Mock Trial Tips</b>
                     </Link>
                 </Text>
@@ -48,19 +48,19 @@ export const HomePage = () => {
                 <VStack align="left">
                 <Text>
                     <b>B.S. Software Engineering</b> at{" "}
-                    <Link color="blue.500" href="https://drexel.edu">
+                    <Link color="fg.info" variant="underline" href="https://drexel.edu">
                     <b>Drexel University</b>
                     </Link>
                 </Text>
                 <Text>
                     <b>Alumnus, Trustee, Marketing Chair</b> at{" "}
-                    <Link color="blue.500" href="https://www.romancatholichs.com" target="_blank" rel="noopener noreferrer">
+                    <Link color="fg.info" variant="underline" href="https://www.romancatholichs.com" target="_blank" rel="noopener noreferrer">
                     <b>Roman Catholic High School</b>
                     </Link>
                 </Text>
                 <Text>
                     <b>Vice President</b> at{" "}
-                    <Link color="blue.500" href="https://cahillclub.com" target="_blank" rel="noopener noreferrer">
+                    <Link color="fg.info" variant="underline" href="https://cahillclub.com" target="_blank" rel="noopener noreferrer">
                     <b>Cahill Club</b>
                     </Link>
                 </Text>
