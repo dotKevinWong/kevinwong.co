@@ -260,9 +260,9 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-17. **Model:** Sonnet. **Files:** Modify `pages/404.tsx`, `components/Meta.tsx` (doc comment).
 
-- [ ] **Step 1:** Apply the block's edits. Also change the page's `<Heading>` to `<Heading as="h1">` (the block's note for when UP-8 is deferred).
-- [ ] **Step 2:** `curl -s localhost:3000/nope | grep -o -E 'rel="canonical"|property="og:url"' | wc -l` prints 0. `curl -s localhost:3000/nope | grep -o 'name="robots"' | wc -l` prints 1. `curl -s localhost:3000/ | grep -o 'rel="canonical"' | wc -l` prints 1. "Go home" navigates to `/` at 375 and 1440 px.
-- [ ] **Step 3:** Full checks, then commit: `Mark the 404 page noindex, drop its canonical and add a way home`.
+- [x] **Step 1:** Apply the block's edits. Also change the page's `<Heading>` to `<Heading as="h1">` (the block's note for when UP-8 is deferred).
+- [x] **Step 2:** `curl -s localhost:3000/nope | grep -o -E 'rel="canonical"|property="og:url"' | wc -l` prints 0. `curl -s localhost:3000/nope | grep -o 'name="robots"' | wc -l` prints 1. `curl -s localhost:3000/ | grep -o 'rel="canonical"' | wc -l` prints 1. "Go home" navigates to `/` at 375 and 1440 px.
+- [x] **Step 3:** Full checks, then commit: `Mark the 404 page noindex, drop its canonical and add a way home`.
 
 **Phase 4 review (Opus):** read the whole phase diff against the UP blocks, then walk `/`, `/stats`, `/blog`, a post, `/bookshelf`, `/snapshots`, `/contact`, a 404 and `/projects` at 375 and 1440 px in both themes. Check the console for hydration warnings.
 

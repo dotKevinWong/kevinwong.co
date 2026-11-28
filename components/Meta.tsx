@@ -6,7 +6,7 @@ import { DEFAULT_OG_IMAGE, SITE_ORIGIN } from "../lib/site"
 const DEFAULT_DESC = "Developer, Creator, and Entrepreneur"
 
 /**
- * `noindex` is for private pages (the admin panel): the head keeps the title, description and icons,
+ * `noindex` is for pages that must not be indexed (the admin panel, the 404 page): the head keeps the title, description and icons,
  * adds a robots tag, and drops the canonical, Open Graph and Twitter tags, so nothing in the page
  * invites a crawler or a link preview.
  */
