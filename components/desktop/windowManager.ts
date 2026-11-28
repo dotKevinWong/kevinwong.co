@@ -127,7 +127,9 @@ export const pickWindowToActivate = (state: WMState, app: AppId): { action: "foc
   const visible = wins.filter(isVisible);
   if (visible.length) return { action: "focus", id: visible[visible.length - 1].id };
   const seq = (w: Win) => w.minimizedSeq ?? Number.MAX_SAFE_INTEGER; // still minimizing = the newest
-  const hidden = wins.filter(isRestorable).sort((a, b) => seq(b) - seq(a));
+  // Ties (two still minimizing) go to the frontmost: every minimize raises its window first.
+  const pos = (w: Win) => state.order.indexOf(w.id);
+  const hidden = wins.filter(isRestorable).sort((a, b) => seq(b) - seq(a) || pos(b) - pos(a));
   return hidden.length ? { action: "restore", id: hidden[0].id } : null;
 };
 

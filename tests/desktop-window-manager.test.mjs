@@ -59,6 +59,20 @@ test("the Dock prefers the window still minimizing over one already minimized", 
   assert.deepEqual(pickWindowToActivate(s, "spotify"), { action: "restore", id: "spotify-2" });
 });
 
+test("the Dock restores the last-minimized window when two are still minimizing", () => {
+  let s = wmReducer(initialWMState, { type: "open", app: "spotify", frame: F, animate: false });
+  s = wmReducer(s, { type: "open", app: "spotify", frame: F, animate: false });
+  // Each minimize raises its window first, so the one minimized last is frontmost in order.
+  s = wmReducer(s, { type: "focus", id: "spotify-2" });
+  s = wmReducer(s, { type: "minimize", id: "spotify-2", animate: true });
+  s = wmReducer(s, { type: "focus", id: "spotify-1" });
+  s = wmReducer(s, { type: "minimize", id: "spotify-1", animate: true });
+  assert.equal(s.wins.find((w) => w.id === "spotify-1").phase, "minimizing");
+  assert.equal(s.wins.find((w) => w.id === "spotify-2").phase, "minimizing");
+  assert.deepEqual(s.order, ["spotify-2", "spotify-1"]);
+  assert.deepEqual(pickWindowToActivate(s, "spotify"), { action: "restore", id: "spotify-1" });
+});
+
 test("restoring a minimizing window ignores the minimize's stale phaseEnd", () => {
   let s = wmReducer(initialWMState, { type: "open", app: "spotify", frame: F, animate: false });
   s = wmReducer(s, { type: "minimize", id: "spotify-1", animate: true });
