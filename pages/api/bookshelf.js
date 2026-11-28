@@ -1,4 +1,5 @@
 import Parser from "rss-parser";
+import { describeError } from "../../lib/redact";
 
 const parser = new Parser({
   customFields: {
@@ -143,10 +144,10 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     // rss-parser passes network, TLS and XML errors through verbatim, naming
-    // hosts and addresses, so they go to the logs rather than the response. A
-    // 502 (not a success-shaped empty list) lets the page show an error instead
-    // of "No books found yet".
-    console.error("[api/bookshelf]", error);
+    // hosts and addresses, so they go to the logs, as one redacted line, rather
+    // than the response. A 502 (not a success-shaped empty list) lets the page
+    // show an error instead of "No books found yet".
+    console.error("[api/bookshelf]", describeError(error));
     return res.status(502).json({ error: "Failed to load bookshelf" });
   }
 }

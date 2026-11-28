@@ -197,7 +197,7 @@ test("(g4) a stalled markSpotifyDead is bounded by storeTimeoutMs, logged, and t
   await assert.rejects(s.client.getNowPlaying(), SpotifyReauthRequiredError);
   assert.deepEqual(s.calls.dead, [["invalid_grant", "rt-A"]]);
   assert.equal(errors.mock.callCount(), 2); // the invalid_grant line, then this one
-  assert.deepEqual(errors.mock.calls[1].arguments, ["[spotify] Could not mark the stored token dead:", "[spotify] Marking the stored token dead timed out"]);
+  assert.deepEqual(errors.mock.calls[1].arguments, ["[spotify] Could not mark the stored token dead:", "Error: [spotify] Marking the stored token dead timed out"]);
   await assert.rejects(s.client.getNowPlaying(), SpotifyReauthRequiredError); // latched
   assert.deepEqual([s.calls.reads, s.calls.token.length], [1, 1]);
 });
@@ -211,7 +211,7 @@ test("(g5) a stalled rotation write is bounded by storeTimeoutMs, and every wait
   assert.deepEqual(s.calls.rotated, [["rt-A", "rt-B"]]);
   assert.equal(s.calls.token.length, 1);
   assert.equal(errors.mock.callCount(), 1);
-  assert.deepEqual(errors.mock.calls[0].arguments, ["[spotify] Could not store the rotated refresh token:", "[spotify] Storing the rotated refresh token timed out"]);
+  assert.deepEqual(errors.mock.calls[0].arguments, ["[spotify] Could not store the rotated refresh token:", "Error: [spotify] Storing the rotated refresh token timed out"]);
 });
 
 test("(g6) the token call and each API call are aborted after 5 s", async (t) => {

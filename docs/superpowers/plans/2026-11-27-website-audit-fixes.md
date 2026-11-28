@@ -88,10 +88,10 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-security.md` SEC-6. It covers RM-10's route, sync and Spotify sites; RM-10's six script and `lib/macos.ts` sites go to TODO.md in Task 38. **Model:** Opus (the block says Sonnet; it edits lines in the token and sync paths, so Kevin's table puts it on Opus). **Files:** Modify `pages/api/snapshots/index.js`, `pages/api/bookshelf.js`, `pages/api/toptracks.js`, `lib/instagram-sync.js`, `lib/spotify.js`, `lib/redact.js` (comment). Test: modify `tests/spotify.test.mjs`, create `tests/public-api-logging.test.mjs`.
 
-- [ ] **Step 1:** Write `tests/public-api-logging.test.mjs` with the block's two tests. Every fake request carries `method: "GET"` and `query: {}` (plan's addition: Task 4's guard reads both). Change the two expected strings in `tests/spotify.test.mjs` (tests "(g4)" and "(g5)"). Run both files. Expected: the new tests and the two edited ones FAIL.
-- [ ] **Step 2:** Make the block's edits in the six source files. Leave `summary.errors.push({ id, error: error.message })` in `lib/instagram-sync.js` untouched (integration tests pin it).
-- [ ] **Step 3:** `node --test tests/spotify.test.mjs tests/public-api-logging.test.mjs` passes. Full checks. Integration suite if available.
-- [ ] **Step 4:** Commit: `Log errors through describeError in the public routes, Spotify and the sync`.
+- [x] **Step 1:** Write `tests/public-api-logging.test.mjs` with the block's two tests. Every fake request carries `method: "GET"` and `query: {}` (plan's addition: Task 4's guard reads both). Change the two expected strings in `tests/spotify.test.mjs` (tests "(g4)" and "(g5)"). Run both files. Expected: the new tests and the two edited ones FAIL.
+- [x] **Step 2:** Make the block's edits in the six source files. Leave `summary.errors.push({ id, error: error.message })` in `lib/instagram-sync.js` untouched (integration tests pin it).
+- [x] **Step 3:** `node --test tests/spotify.test.mjs tests/public-api-logging.test.mjs` passes. Full checks. Integration suite if available.
+- [x] **Step 4:** Commit: `Log errors through describeError in the public routes, Spotify and the sync`.
 
 ### Task 4: Method and query guard for the cached routes (SEC-2, with SEC-8's timeout)
 

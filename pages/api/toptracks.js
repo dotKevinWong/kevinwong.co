@@ -1,3 +1,4 @@
+import { describeError } from "../../lib/redact";
 import { getTopTracks } from "../../lib/spotify";
 
 export default async function handler(_, res) {
@@ -22,18 +23,25 @@ export default async function handler(_, res) {
   }
 
   // loop through the list and get the data we need
-    const tracks = (list?.items ?? []).map((item) => {
-        return {
-            name: item.name,
-            artist: item.artists[0].name,
-            album: item.album.name,
-            albumImageUrl: item.album.images?.[0]?.url ?? null,
-            songUrl: item.external_urls.spotify,
-            albumUrl: item.album.external_urls.spotify,
-            artistUrl: item.artists[0].external_urls.spotify,
-        };
+  let tracks;
 
+  try {
+    tracks = (list?.items ?? []).map((item) => {
+      return {
+        name: item.name,
+        artist: item.artists[0].name,
+        album: item.album.name,
+        albumImageUrl: item.album.images?.[0]?.url ?? null,
+        songUrl: item.external_urls.spotify,
+        albumUrl: item.album.external_urls.spotify,
+        artistUrl: item.artists[0].external_urls.spotify,
+      };
     });
+  } catch (error) {
+    // A malformed item (no artists, no album) throws a TypeError here.
+    console.error("[api/toptracks]", describeError(error));
+    return res.status(200).json({ is_working: false });
+  }
 
     res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=86400");
     return res.status(200).json({

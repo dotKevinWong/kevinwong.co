@@ -1,4 +1,5 @@
 import { getDbPool } from "../../../lib/db";
+import { describeError } from "../../../lib/redact";
 import { SNAPSHOTS_CACHE_HEADER, clampInt, decodeCursor, encodeCursor, rejectUnlessGet, toSnapshotPost } from "../../../lib/snapshots";
 
 export default async function handler(req, res) {
@@ -84,7 +85,7 @@ export default async function handler(req, res) {
       },
     });
   } catch (error) {
-    console.error("[api/snapshots]", error);
+    console.error("[api/snapshots]", describeError(error));
     return res.status(500).json({ error: "Failed to load snapshots" });
   }
 }
