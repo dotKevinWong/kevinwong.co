@@ -128,10 +128,10 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-security.md` SEC-4 ("Change" and "Test first" only; the "Deferred" paragraph is out of scope). **Model:** Opus. **Review:** two independent reviewers (one Opus): this is the token and import path. **Files:** Modify `lib/instagram.js`. Test: modify `tests/instagram-sync-select.test.mjs`, create `tests/instagram-fetch.test.mjs`.
 
-- [ ] **Step 1:** Add the block's two tests. Run both files. Expected: the two new tests FAIL, the existing 7 pass.
-- [ ] **Step 2:** Add the `paging.next` origin check in `fetchRecentMedia` and anchor the regex in `shortcodeFromPermalink`, exactly as given. The capture group must not change.
-- [ ] **Step 3:** Both files pass. Full checks. Integration suite if available (the sync suites must stay green).
-- [ ] **Step 4:** Commit: `Stop pagination that leaves graph.instagram.com and anchor the permalink check`.
+- [x] **Step 1:** Add the block's two tests. Run both files. Expected: the two new tests FAIL, the existing 7 pass.
+- [x] **Step 2:** Add the `paging.next` origin check in `fetchRecentMedia` and anchor the regex in `shortcodeFromPermalink`, exactly as given. The capture group must not change.
+- [x] **Step 3:** Both files pass. Full checks. Integration suite if available (the sync suites must stay green).
+- [x] **Step 4:** Commit: `Stop pagination that leaves graph.instagram.com and anchor the permalink check`.
 
 **Phase 2 review (Opus):** read the whole phase diff against the five SEC blocks. Confirm no response body, status or header changed beyond the blocks' "Behaviour change" lines, and that no log line prints an Error object or a token.
 

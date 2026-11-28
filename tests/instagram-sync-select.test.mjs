@@ -55,6 +55,12 @@ test("selectMissing skips, in order, a post with no shortcode and one with no us
   assert.equal(r.alreadyPresent, 0);
 });
 
+test("selectMissing skips a post whose permalink is not an https instagram.com URL", () => {
+  const r = selectMissing([post("EVIL", "2026-10-01T00:00:00Z", { permalink: "javascript:alert(1)//instagram.com/p/EVIL/" })], new Set());
+  assert.equal(r.missing.length, 0);
+  assert.deepEqual(r.invalid, [{ id: "id-EVIL", reason: "no permalink/shortcode" }]);
+});
+
 test("selectMissing skips a missing post from before 2022, but counts a stored one as present", () => {
   const raw = [post("OLD", "2021-12-31T23:59:59Z"), post("OLDSTORED", "2019-05-01T00:00:00Z"), post("EDGE", "2022-01-01T00:00:00Z")];
   const r = selectMissing(raw, new Set(["ig:OLDSTORED"]));
