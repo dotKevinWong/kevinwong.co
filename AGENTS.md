@@ -9,7 +9,8 @@ Last remapped 2026-11-05.
 
 - Next.js 16 (**pages router**), React 19, Chakra UI v3 + next-themes, SWR. TypeScript for
   pages and components. Plain ESM JavaScript for `lib/`, `pages/api/` and `scripts/` (with
-  `checkJs` off).
+  `checkJs` off; the six modules client code imports, `lib/admin/{format,messages,client,limits}.js`,
+  `lib/site.js` and `lib/fetcher.js`, opt in with `// @ts-check`).
 - Postgres (Neon) through `pg`. Vercel Blob for /snapshots media. Better Auth 1.7.12 (pinned
   exactly) for /admin. Hosted on Vercel Hobby with Fluid compute, plus one daily cron
   (`vercel.json`).

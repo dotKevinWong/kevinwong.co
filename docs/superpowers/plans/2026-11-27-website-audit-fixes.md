@@ -168,10 +168,10 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-code.md` RM-5 (the corrected fix). **Model:** Sonnet. **Files:** Modify `lib/admin/format.js`, `lib/admin/messages.js`, `lib/admin/client.js`, `lib/admin/limits.js`, `lib/site.js`, `lib/fetcher.js`, `AGENTS.md` (the stack paragraph, rewritten as the block gives it).
 
-- [ ] **Step 1:** Run `npx tsc --ignoreConfig --noEmit --checkJs --allowJs --strict --skipLibCheck --target esnext --module esnext --moduleResolution bundler --lib esnext,dom,dom.iterable lib/admin/format.js lib/admin/messages.js lib/admin/client.js lib/admin/limits.js lib/site.js lib/fetcher.js`. Expected: 17 errors.
-- [ ] **Step 2:** Apply the block's edits. No runtime change: the only non-comment line that changes is the `new Error(...)` line in `lib/fetcher.js`, which gains a JSDoc cast (the emitted JS is identical).
-- [ ] **Step 3:** The Step 1 command reports 0 errors, and the project `npx tsc --noEmit` is clean. Full checks.
-- [ ] **Step 4:** Commit: `Fix the JSDoc types of the client-safe lib files`.
+- [x] **Step 1:** Run `npx tsc --ignoreConfig --noEmit --checkJs --allowJs --strict --skipLibCheck --target esnext --module esnext --moduleResolution bundler --lib esnext,dom,dom.iterable lib/admin/format.js lib/admin/messages.js lib/admin/client.js lib/admin/limits.js lib/site.js lib/fetcher.js`. Expected: 17 errors.
+- [x] **Step 2:** Apply the block's edits. No runtime change: the only non-comment line that changes is the `new Error(...)` line in `lib/fetcher.js`, which gains a JSDoc cast (the emitted JS is identical).
+- [x] **Step 3:** The Step 1 command reports 0 errors, and the project `npx tsc --noEmit` is clean. Full checks.
+- [x] **Step 4:** Commit: `Fix the JSDoc types of the client-safe lib files`.
 
 ### Task 12: Small stale-text fixes (DC-6, DC-8, DC-11)
 
