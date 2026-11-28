@@ -237,9 +237,9 @@ export const SpotifyApp = ({ paused }: { paused?: boolean }) => {
             <IoRepeat size={16} />
           </div>
           <div className={styles.spProgress}>
-            <span>{formatDuration(current)}</span>
+            <span>{hasTrack ? formatDuration(current) : ""}</span>
             <ProgressBar pct={pct} />
-            <span>{formatDuration(total)}</span>
+            <span>{hasTrack ? formatDuration(total) : ""}</span>
           </div>
         </div>
 
@@ -285,8 +285,8 @@ export const SpotifyMobile = () => {
       <div className={styles.spMobileProgress} aria-hidden>
         <ProgressBar pct={pct} />
         <div className={styles.spMobileTimes}>
-          <span>{formatDuration(current)}</span>
-          <span>-{formatDuration(total - current)}</span>
+          <span>{hasTrack ? formatDuration(current) : ""}</span>
+          <span>{hasTrack ? `-${formatDuration(total - current)}` : ""}</span>
         </div>
       </div>
 
