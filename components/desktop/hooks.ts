@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { useRouter } from "next/router";
 import { useMediaQuery } from "../hooks";
 import { APP_IDS, type AppId } from "./apps";
@@ -86,6 +86,17 @@ export const useAppScreenRoute = (windowed: boolean) => {
     if (pushedScreen.current) router.back();
     else router.replace({ pathname: router.pathname }, undefined, { shallow: true, scroll: false });
   };
+
+  // Crossing to the windowed layout (or a ?app= link opened there) drops the full-screen app from the URL and history.
+  const dropStaleScreen = useEffectEvent(() => {
+    if (pushedScreen.current) {
+      pushedScreen.current = false;
+      router.back();
+    } else router.replace({ pathname: router.pathname }, undefined, { shallow: true, scroll: false });
+  });
+  useEffect(() => {
+    if (windowed && queryApp !== undefined) dropStaleScreen();
+  }, [windowed, queryApp]);
 
   return { screenApp, openScreen, closeScreen };
 };
