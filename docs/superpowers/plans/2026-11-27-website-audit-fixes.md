@@ -62,10 +62,10 @@
 
 **Interfaces:** Produces `npm run test:unit`. New unit test files must sit directly in `tests/` or `tests/admin/` to be picked up; every later task relies on this.
 
-- [ ] **Step 1:** Make the `package.json` and `AGENTS.md` edits exactly as the block gives them.
-- [ ] **Step 2:** `npm run test:unit`. Expected: `ℹ pass 343`, `ℹ fail 0`.
-- [ ] **Step 3:** `time npm test`. Expected: two summaries, 343 then 4 passing, 0 failing. Record the wall time in the commit message.
-- [ ] **Step 4:** Commit: `Run unit test files in parallel; keep integration files serial`.
+- [x] **Step 1:** Make the `package.json` and `AGENTS.md` edits exactly as the block gives them.
+- [x] **Step 2:** `npm run test:unit`. Expected: `ℹ pass 343`, `ℹ fail 0`.
+- [x] **Step 3:** `time npm test`. Expected: two summaries, 343 then 4 passing, 0 failing. Record the wall time in the commit message.
+- [x] **Step 4:** Commit: `Run unit test files in parallel; keep integration files serial`.
 
 ### Task 2: Unit-test the snapshots cursor parser (RM-9)
 

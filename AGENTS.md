@@ -17,7 +17,7 @@ Last remapped 2026-11-05.
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Unit tests (`node --test tests/**/*.test.mjs`, about 340 unit tests). Integration tests skip themselves when there is no test DB |
+| `npm test` | `npm run test:unit` (the files in `tests/` and `tests/admin/`, run in parallel, 343 tests), then `tests/integration/**` one file at a time (4 tests that need no DB; the rest skip themselves when there is no test DB). A new unit-test folder must be added to `test:unit`'s globs |
 | `npm run db:test` and then `npm run test:integration` | Integration tests against a local `kw_test*` Docker Postgres, **never production** |
 | `npm run lint`, `npx tsc --noEmit` | ESLint (core-web-vitals and TS rules) and the typecheck. Both must stay clean |
 | `npm run dev` | Dev server on :3000 (`.claude/launch.json` "dev") |

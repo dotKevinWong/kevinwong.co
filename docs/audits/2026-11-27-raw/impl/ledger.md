@@ -15,3 +15,4 @@ Skipped: 29 (D5), 34 (D12 no), 35 (D13), 36 (D14), 37 (P3).
 | --- | --- | --- | --- |
 | 0 | 13fc106 | audit docs committed | |
 | 0 (baseline) | — | `npm ci` clean (Next 16.4.6, 0 vulns); lint + tsc clean; `npm test` 347/347 without the test DB, 558/558 with it (343 unit + 215 integration); `db:test -- reset` + `test:integration` 215/215; preview `/`, `/stats`, `/projects` 200 | `.env.test.local` created from the `kw-test-pg` container (README's recipe) so integration runs |
+| 1 | (amended) | RM-1 as specified; test:unit 343/343; npm test 343 + 215 (DB) / 343 + 4 (no DB); wall 21.8 s with DB, 5.9 s without; review: Sonnet, approved | none |
