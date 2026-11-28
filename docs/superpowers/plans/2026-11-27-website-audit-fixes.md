@@ -46,11 +46,11 @@
 
 ### Task 0: Fresh install and baseline (orchestrator, no subagent)
 
-- [ ] **Step 1: Commit the audit documents** if they are still uncommitted: `git add docs/audits/2026-11-27-website-audit.md docs/audits/2026-11-27-raw docs/superpowers/plans/2026-11-27-website-audit-fixes.md docs/superpowers/plans/2026-11-27-website-audit-fixes-start-prompt.md && git commit -m "Add the 2026-11-27 website audit and its fix plan"`. Expected afterwards: `git status --short` is empty.
-- [ ] **Step 2: Stop any dev server, then run `npm ci`** in the background (it takes over two minutes). Expected afterwards: `node -p "require('./node_modules/next/package.json').version"` prints `16.4.6` or later, and `git status --short` is still empty.
-- [ ] **Step 3: Baseline.** `npm run lint && npx tsc --noEmit && npm test`. Expected: lint and tsc silent, `ℹ pass 347`, `ℹ fail 0`. If anything fails on a clean tree, stop and report; do not start Phase 1.
-- [ ] **Step 4: Check the integration suite.** `docker start kw-test-pg`, then `npm run db:test -- reset && npm run test:integration`. Record in the ledger whether it ran and its pass count. If Docker is not available, note it and carry on.
-- [ ] **Step 5: Start the preview** (`dev` in `.claude/launch.json`) and confirm `/`, `/stats`, `/projects` load.
+- [x] **Step 1: Commit the audit documents** if they are still uncommitted: `git add docs/audits/2026-11-27-website-audit.md docs/audits/2026-11-27-raw docs/superpowers/plans/2026-11-27-website-audit-fixes.md docs/superpowers/plans/2026-11-27-website-audit-fixes-start-prompt.md && git commit -m "Add the 2026-11-27 website audit and its fix plan"`. Expected afterwards: `git status --short` is empty.
+- [x] **Step 2: Stop any dev server, then run `npm ci`** in the background (it takes over two minutes). Expected afterwards: `node -p "require('./node_modules/next/package.json').version"` prints `16.4.6` or later, and `git status --short` is still empty.
+- [x] **Step 3: Baseline.** `npm run lint && npx tsc --noEmit && npm test`. Expected: lint and tsc silent, `ℹ pass 347`, `ℹ fail 0`. If anything fails on a clean tree, stop and report; do not start Phase 1.
+- [x] **Step 4: Check the integration suite.** `docker start kw-test-pg`, then `npm run db:test -- reset && npm run test:integration`. Record in the ledger whether it ran and its pass count. If Docker is not available, note it and carry on.
+- [x] **Step 5: Start the preview** (`dev` in `.claude/launch.json`) and confirm `/`, `/stats`, `/projects` load.
 
 ---
 

@@ -1,0 +1,17 @@
+# Implementation ledger: 2026-11-27 website audit fixes
+
+Branch `claude/website-audit-fixes-2026-11-27-aa3fd6`, worktree `security-vulnerability-updates-3e3b4b`
+(Kevin's start prompt overrides the plan's worktree). One line per finished task: commit, checks, and
+anything not verified.
+
+Decisions (from Kevin's start prompt, 2026-11-28): D1 yes, D2 yes, D3 yes (gray + left-align), D4 yes,
+D5 skip, D6 yes, D7 yes, D8 yes, D9 yes, D10 yes, D11 yes, D12 no, D13 skip, D14 skip (not checked),
+P3 not read (skip Task 37). P1, P2, P4: Kevin does them.
+
+Phase 6 rows to run: 27 (D1), 28 (D4, D5 no), 30 (D6), 31 (D8), 32 (D9), 33 (D10+D11).
+Skipped: 29 (D5), 34 (D12 no), 35 (D13), 36 (D14), 37 (P3).
+
+| Task | Commit | Checks | Not verified / notes |
+| --- | --- | --- | --- |
+| 0 | 13fc106 | audit docs committed | |
+| 0 (baseline) | — | `npm ci` clean (Next 16.4.6, 0 vulns); lint + tsc clean; `npm test` 347/347 without the test DB, 558/558 with it (343 unit + 215 integration); `db:test -- reset` + `test:integration` 215/215; preview `/`, `/stats`, `/projects` 200 | `.env.test.local` created from the `kw-test-pg` container (README's recipe) so integration runs |
