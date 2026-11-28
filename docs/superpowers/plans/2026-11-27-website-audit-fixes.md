@@ -201,9 +201,9 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-2 and UP-18 (the Navbar part only; part 1 was dropped). **Model:** Sonnet. **Files:** Modify `components/Navbar.tsx`.
 
-- [ ] **Step 1:** Apply `zIndex="1"` on the CloseButton (not a reorder) and `aria-label="Site menu"` on `Drawer.Content`.
-- [ ] **Step 2:** Run both blocks' checks at 375 px: the ✕ is visible; the block's `document.elementFromPoint(...)` expression finds the Close button; tapping it closes the drawer; opening with the keyboard (Tab to "Open Menu", Enter) shows the focus ring on ✕; `read_page` shows `dialog "Site menu"`. Both themes.
-- [ ] **Step 3:** Full checks, then commit: `Make the mobile drawer's Close button reachable and name the dialog`.
+- [x] **Step 1:** Apply `zIndex="1"` on the CloseButton (not a reorder) and `aria-label="Site menu"` on `Drawer.Content`.
+- [x] **Step 2:** Run both blocks' checks at 375 px: the ✕ is visible; the block's `document.elementFromPoint(...)` expression finds the Close button; tapping it closes the drawer; opening with the keyboard (Tab to "Open Menu", Enter) shows the focus ring on ✕; `read_page` shows `dialog "Site menu"`. Both themes.
+- [x] **Step 3:** Full checks, then commit: `Make the mobile drawer's Close button reachable and name the dialog`.
 
 ### Task 15: A visible focus ring in light mode (UP-12)
 

@@ -28,9 +28,9 @@ export const Navbar = () => {
           <Portal>
             <Drawer.Backdrop />
             <Drawer.Positioner>
-              <Drawer.Content>
+              <Drawer.Content aria-label="Site menu">
                 <Drawer.CloseTrigger asChild>
-                  <CloseButton />
+                  <CloseButton zIndex="1" />
                 </Drawer.CloseTrigger>
                 <Sidebar inDrawer />
               </Drawer.Content>
