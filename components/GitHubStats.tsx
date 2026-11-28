@@ -12,14 +12,14 @@ const darkOnly = { base: "none", _dark: "block" };
 
 export const GithubStats = () => {
     return (
-        <Card maxW="420px">
+        <Card w="full" maxW="420px">
             <VStack align="left" gap={4}>
                 <Heading>GitHub Statistics</Heading>
                 <Text>Here are some statistics about my contributions on GitHub</Text>
-                <Image src={`${PROFILE_URL}/stats.svg`} alt="GitHub stats" maxW="420px" loading="lazy" display={lightOnly} />
-                <Image src={`${PROFILE_URL}/stats-dark.svg`} alt="GitHub stats" maxW="420px" loading="lazy" display={darkOnly} />
-                <Image src={`${PROFILE_URL}/top-langs.svg`} alt="Top languages" maxW="420px" loading="lazy" display={lightOnly} />
-                <Image src={`${PROFILE_URL}/top-langs-dark.svg`} alt="Top languages" maxW="420px" loading="lazy" display={darkOnly} />
+                <Image src={`${PROFILE_URL}/stats.svg`} alt="GitHub stats" w="full" h="auto" htmlWidth={467} htmlHeight={195} loading="lazy" display={lightOnly} />
+                <Image src={`${PROFILE_URL}/stats-dark.svg`} alt="GitHub stats" w="full" h="auto" htmlWidth={467} htmlHeight={195} loading="lazy" display={darkOnly} />
+                <Image src={`${PROFILE_URL}/top-langs.svg`} alt="Top languages" w="full" h="auto" htmlWidth={300} htmlHeight={165} loading="lazy" display={lightOnly} />
+                <Image src={`${PROFILE_URL}/top-langs-dark.svg`} alt="Top languages" w="full" h="auto" htmlWidth={300} htmlHeight={165} loading="lazy" display={darkOnly} />
             </VStack>
         </Card>
     );

@@ -24,7 +24,7 @@ export const TopTracks = () => {
 
     return (
 
-        <Card maxW="420px">
+        <Card w="full" maxW="420px">
             <VStack align="left">
                 <Heading>Top Tracks</Heading>
                 <Text mb={4}>Curious to what I&#39;m currently listening to? Here are my current top tracks</Text>

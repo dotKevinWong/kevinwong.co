@@ -192,10 +192,10 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-1. **Model:** Sonnet. **Files:** Modify `components/GitHubStats.tsx`, `components/TopTracks.tsx`.
 
-- [ ] **Step 1:** Before, at 375 px on `/stats`: `main section`'s `scrollWidth` is larger than 375 (398 at audit time) and the GitHub card's `getBoundingClientRect()` shows a negative `x` and width 420.
-- [ ] **Step 2:** Apply the block's edits: `w="full"` on the `Card` in both files, and the four `<Image>`s as the block gives them (`w="full" h="auto"` with `htmlWidth` and `htmlHeight`). Do not change `VStack align`.
-- [ ] **Step 3:** Run the block's checks: no horizontal scroll at 375 px; the block's values at 768, 1024 and 1440 px; both themes.
-- [ ] **Step 4:** Full checks, then commit: `Fit the /stats cards to narrow screens`.
+- [x] **Step 1:** Before, at 375 px on `/stats`: `main section`'s `scrollWidth` is larger than 375 (398 at audit time) and the GitHub card's `getBoundingClientRect()` shows a negative `x` and width 420.
+- [x] **Step 2:** Apply the block's edits: `w="full"` on the `Card` in both files, and the four `<Image>`s as the block gives them (`w="full" h="auto"` with `htmlWidth` and `htmlHeight`). Do not change `VStack align`.
+- [x] **Step 3:** Run the block's checks: no horizontal scroll at 375 px; the block's values at 768, 1024 and 1440 px; both themes.
+- [x] **Step 4:** Full checks, then commit: `Fit the /stats cards to narrow screens`.
 
 ### Task 14: A reachable, named mobile drawer (UP-2, UP-18 part 2)
 
