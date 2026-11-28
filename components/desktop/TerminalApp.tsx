@@ -36,8 +36,8 @@ const LOGO_COLORS = [
 const SWATCHES = ["#384A54", "#F66605", "#305D87", "#D2A700", "#007E8D", "#C000C0", "#247B68", "#CFD8DC"];
 
 // Aritim Dark
-const LABEL = "#3a71a4";
-const DIM = "#2f5d86";
+const LABEL = "#5b93c7";
+const DIM = "#4f86b8";
 
 const HOST = "Kevin@MacBookPro.lan";
 const BIRTHDAY = new Date(1999, 4, 27);
