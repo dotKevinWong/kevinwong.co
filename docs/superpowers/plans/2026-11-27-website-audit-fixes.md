@@ -143,10 +143,10 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-code.md` DC-1. **Model:** Sonnet. **Files:** Delete `public/finder.png`, `public/spotify.png`, `public/terminal.png`, `public/cahillclub_folder.png`, `public/dragonbot_folder.png`, `public/gray_folder.png`, `public/yellow_folder.png`, `public/vercel.svg`, `public/emojis/books.png`. Modify `TODO.md`.
 
-- [ ] **Step 1:** `git grep -n -E "finder\.png|spotify\.png|terminal\.png|_folder\.png|vercel\.svg|books\.png"`. Expected: hits only in `TODO.md` (the "Delete unreferenced files in `public/`" bullet) and in `docs/audits/`. Any other hit: stop and report.
-- [ ] **Step 2:** `git rm` the 9 files. Delete that TODO.md bullet; keep the "Shrink oversized images" bullet. Do **not** delete `public/kw.jpg` (D14).
-- [ ] **Step 3:** Preview: `/projects` (Dock icons, folders) and `/projects/dragonbot` (feature emojis) render as before. Full checks.
-- [ ] **Step 4:** Commit: `Delete nine unreferenced files from public/`.
+- [x] **Step 1:** `git grep -n -E "finder\.png|spotify\.png|terminal\.png|_folder\.png|vercel\.svg|books\.png"`. Expected: hits only in `TODO.md` (the "Delete unreferenced files in `public/`" bullet) and in `docs/audits/`. Any other hit: stop and report.
+- [x] **Step 2:** `git rm` the 9 files. Delete that TODO.md bullet; keep the "Shrink oversized images" bullet. Do **not** delete `public/kw.jpg` (D14).
+- [x] **Step 3:** Preview: `/projects` (Dock icons, folders) and `/projects/dragonbot` (feature emojis) render as before. Full checks.
+- [x] **Step 4:** Commit: `Delete nine unreferenced files from public/`.
 
 ### Task 9: Un-export what only its own file uses (DC-2)
 

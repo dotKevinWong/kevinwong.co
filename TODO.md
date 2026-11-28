@@ -91,10 +91,6 @@ Found in the 2026-09-27 codebase audit. Each needs something only I know.
 
 All unused or oversized, found in the audit. Everything is in git history if needed.
 
-- [ ] Delete unreferenced files in `public/` (≈1.8 MB, all still publicly served):
-  `finder.png`, `spotify.png`, `terminal.png` (replaced by the `*-dock.png` icons),
-  `cahillclub_folder.png`, `dragonbot_folder.png`, `gray_folder.png`, `yellow_folder.png`
-  (folders are drawn by `FolderGlyph` now), `vercel.svg`, `emojis/books.png`.
 - [ ] Shrink oversized images: `me.jpg` (699 KB at 1000², shown at 400px) → 800² mozjpeg q80;
   `emojis/*.png` (160², shown at 16–24px) → 48²; `cahillclub.png` (1650², shown ≤64px) → 128²;
   `album.png` (1448²) → 256², since it's also the full-width book-cover fallback on /bookshelf.
