@@ -244,9 +244,9 @@ None of these files has unit tests. Every task's last manual step is "run the bl
 
 **Spec:** `verify-ui-public.md` UP-6 and UP-13. One commit: same file. **Model:** Sonnet. **Files:** Modify `components/pages/Contact.tsx`.
 
-- [ ] **Step 1:** Apply UP-6. Apply UP-13 with D3's answers. Colour: if yes, `colorPalette="gray"` on the GitHub button as the block gives it; if no, leave the colour alone, write no workaround (a `bg` override fails on hover), and record "UP-13 colour: 3.30:1, open" in the ledger and TODO.md. Alignment: left-align only if yes.
-- [ ] **Step 2:** Run both blocks' checks: the email link and the three OS links compute `fg.info` (`rgb(37, 99, 235)` light, `rgb(163, 207, 255)` dark); the inline keyserver link is `fg.info` and underlined; the GitHub button's contrast and hover state are as the block states; the fingerprint text is unchanged.
-- [ ] **Step 3:** Full checks, then commit: `Make /contact's links visible and its buttons pass contrast`.
+- [x] **Step 1:** Apply UP-6. Apply UP-13 with D3's answers. Colour: if yes, `colorPalette="gray"` on the GitHub button as the block gives it; if no, leave the colour alone, write no workaround (a `bg` override fails on hover), and record "UP-13 colour: 3.30:1, open" in the ledger and TODO.md. Alignment: left-align only if yes.
+- [x] **Step 2:** Run both blocks' checks: the email link and the three OS links compute `fg.info` (`rgb(37, 99, 235)` light, `rgb(163, 207, 255)` dark); the inline keyserver link is `fg.info` and underlined; the GitHub button's contrast and hover state are as the block states; the fingerprint text is unchanged.
+- [x] **Step 3:** Full checks, then commit: `Make /contact's links visible and its buttons pass contrast`.
 
 ### Task 20: /snapshots error state and carousel dots (UP-11, UP-10)
 
