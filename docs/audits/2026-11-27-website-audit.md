@@ -1,10 +1,78 @@
 # Website audit, 2026-11-27
 
 Covers three things: **UI design** (shortfalls, bugs, complexity), **dead and redundant code**
-(maintainability), and **security**. Nothing in the code has been changed. The fixes are
+(maintainability), and **security**. The fixes were applied on 2026-11-28 (see Status below). They were
 sequenced in [the implementation plan](../superpowers/plans/2026-11-27-website-audit-fixes.md).
 
 Email templates were dropped from scope: the app has none.
+
+## Status (2026-11-28)
+
+The fixes ran on branch `claude/website-audit-fixes-2026-11-27-aa3fd6`. At the end: lint and
+`tsc --noEmit` clean, 365 unit tests and 215 integration tests pass (baseline 343 unit).
+
+**Applied** (commit hashes on that branch):
+
+| IDs | Commit |
+| --- | --- |
+| RM-1 (unit tests run in parallel) | 74dae58 |
+| RM-9 (cursor helpers into `lib/snapshots.js`, tested) | 4ef8a4c |
+| SEC-6 (log through `describeError`) | b277d8f |
+| SEC-2, SEC-8 timeout (GET-only and query guard, `lib/api-guard.js`) | 8e75182 |
+| SEC-1 (cron body redacted) | 4e73e04 |
+| SEC-3 (`/_next/image` off) | a3102ca |
+| SEC-4, do-now part | f2cecf9 |
+| DC-1 (nine files from `public/`) | 45594c8 |
+| DC-2 (seven exports) | d33562b |
+| DC-3, DC-13 (PhotoPost props) | eac0ca6 |
+| RM-5 (JSDoc of the client-safe files) | 8b267fb |
+| DC-6, DC-8, DC-11 | 990308e |
+| UP-1 (/stats on phones) | 001d91f |
+| UP-2, UP-18 part 2 (drawer Close, dialog name) | 5704e4e |
+| UP-12 (focus ring) | 9e99d32 |
+| UP-5 shell parts (nav landmark, skip link, current page) | 78f6367 |
+| UP-4, UP-5 part 2, UP-9, UP-18 part 3 (NowPlaying) | 892297b |
+| UP-3 with D2, UP-16 | ccf3761 |
+| UP-6, UP-13 with D3 (/contact) | 84c6d43 |
+| UP-10, UP-11 (/snapshots) | d695152 |
+| UP-17 (404 page) | 17efa68 |
+| Link `underline` variant at full strength (Phase 4 review fix) | 86cc523 |
+| UD-2, UD-3, UD-16 with `windowManager` unit tests | 20ebcd0 |
+| UD-1, UD-11 with D7 | 6a465c9 |
+| UD-5 | d36790f |
+| UD-6 | daece40 |
+| UD-7 | 05c705e |
+| UD-4 | f065fc8 |
+| UD-12, UD-14, UD-15 (Close during an import) | 203aac5 |
+| Dock restores the frontmost of two minimizing windows (Phase 5 review fix) | 4b65a10 |
+| RM-2 with D1 (CI workflow) | 7e249e6 |
+| UP-7 with D4 | 68a851c |
+| UP-14 with D6 | bee3415 |
+| UD-9 with D8 | 12957ff |
+| UD-10 with D9 | 81cec64 |
+| UD-13 and UD-15 padding with D10, D11 | 1e07cda |
+| DC-7, RM-16 and the docs (this commit) | the commit that adds this section |
+
+**Skipped:**
+
+- UP-8 / D5 (Task 29): Kevin chose to skip the shared `PageBody`.
+- RM-15 / D12 (Task 34): Kevin said no; PhotoPost keeps its `seen` set.
+- DC-4 / D13 (Task 35): skipped; the column needs a migration Kevin runs in production (P5), which therefore does not apply.
+- DC-5 / D14 (Task 36): not checked whether `public/kw.jpg` is hotlinked, so the file stays.
+- SEC-9 (Task 37): waits on P3, reading the `/api/snapshots` 500 log line.
+- P1, P2, P4 are Kevin's production steps. All of these, and the deferred items (UP-15, UD-8, UD-17, RM-3, RM-11, SEC-7 and the rest of SEC-4 and SEC-8), are in TODO.md.
+
+**Deviations from a spec block** (each ruled during the run):
+
+- Task 7 (SEC-4): the origin check runs on the token-stripped URL that is actually fetched and rejects userinfo. The block's literal code let `https://evil.test&access_token=@graph.instagram.com/...` send the token to evil.test. An unparseable `paging.next` now warns.
+- Phase 4 fix (86cc523): the Link `underline` variant is drawn at full strength; Chakra's default is `currentColor` at 20%.
+- Task 28 (UP-7): the column is 60ch, not 70ch. 70ch measures 705 px in Inter, over the block's 640 px target.
+- Phase 5 fix (4b65a10): the Dock picks the frontmost of two windows that are still minimizing.
+- Admin (D10's minimal scope): after a stale Check is cleared, its "N new posts found" notice stays with no list. The optional "Check again" notice would fix it.
+
+**Not verified in the run:** /admin in a browser (404 locally; check on production after deploy),
+touch input for UD-4, real reduced-motion emulation, the carousel with real data, and the first
+CI run (it happens when a branch is pushed).
 
 ## How this audit was run
 

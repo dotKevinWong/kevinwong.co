@@ -128,8 +128,9 @@ All unused or oversized, found in the audit. Everything is in git history if nee
   ````
   `--table` doesn't include the `media_kind` type, so add its `create type` by hand
   (`\dT+ media_kind` in psql lists the values).
-- [ ] **Headings.** Blog posts and the main pages have an `<h1>` now; the 404 page and Home
-  still don't, and the Sidebar/Navbar name renders as an `<h2>` above every page's `<h1>`.
+- [ ] **Headings.** Blog posts and the main pages have an `<h1>`, and so do the 404 page and Home
+  (Home's is screen-reader-only). The Sidebar/Navbar name still renders as an `<h2>` above every
+  page's `<h1>`.
 - [ ] **Trim Chakra's theme (maybe).** `components/ui/provider.tsx` ships the full
   `defaultSystem`. A minimal system with only the ~15 recipes in use would save roughly
   15–25 KB gzip per page. Measure `route-bundle-stats.json` before and after, and check every
@@ -143,3 +144,89 @@ All unused or oversized, found in the audit. Everything is in git history if nee
 - [ ] **Rate-limit the public API routes at the edge (maybe).** `lib/rate-limit.js` is
   per-instance and runs inside the billed function. If abuse ever shows up in the logs, a
   Vercel Firewall rate-limit rule on `/api/*` stops it before it costs anything.
+
+## 🔍 From the 2026-11-27 website audit
+
+The fixes are applied (see the Status section of [the audit](docs/audits/2026-11-27-website-audit.md)).
+What is left is below. Optional means: nobody asked for it, and the default is no.
+
+### Production steps (Kevin)
+
+- [ ] **P1. Vercel Firewall rate-limit rule** on `/api/*`, except `/api/cron/*` and `/api/auth/*`
+  (for example 60 per minute per IP), if Hobby allows one. It is the only control that stops abuse
+  before a function runs. Extends "Rate-limit the public API routes at the edge" below.
+- [ ] **P2. Check the Neon plan** and its scale-to-zero setting. A request every 5 minutes keeps the
+  database awake, and on the Free plan that can use up the compute allowance.
+- [ ] **P3. Read the `/api/snapshots` 500 from 2026-11-27 in Vercel Logs** (its error message). Task 37
+  (SEC-9, the retry on a cold database) waits on it; the spec is in `verify-security.md`.
+- [ ] **P4. HSTS:** `curl -sI https://www.kevinwong.co | grep -i strict-transport`.
+- P5 does not apply: it was the `caption_emojis` migration, skipped with D13.
+
+### Skipped decisions (ask again if wanted)
+
+- [ ] **D5 / UP-8 (Task 29):** one shared `PageBody` on every page (same gutters, width and title style)? It restyles every page.
+- [ ] **D12 / RM-15 (Task 34):** drop PhotoPost's `seen` set? Kevin said no; nothing to do unless that changes.
+- [ ] **D13 / DC-4 (Task 35):** drop the unused `caption_emojis` column? It needs a migration that Kevin runs in production (Kevin's production step, P5 in the plan), and it belongs before the baseline `sql/000`.
+- [ ] **D14 / DC-5 (Task 36):** is `public/kw.jpg` hotlinked from outside the site? Not checked; delete it if not (it is already listed above under "Is `public/kw.jpg` linked from anywhere?").
+
+### Deferred
+
+- [ ] **UP-15:** Top Tracks shows an empty card while loading.
+- [ ] **UD-8:** the Dock preview clone duplicates SVG gradient ids (nothing visible).
+- [ ] **UD-17:** closing a full-screen app depends only on an animation event.
+- [ ] **RM-3 backlog:** write a test before changing each of `media-probe`, `image-resize`, `blob-store`, `lib/mdx.js` (and `bookFromFeedItem` for Bookshelf).
+- [ ] **RM-11:** "36 hours" in `components/admin/InstagramCard.tsx` mirrors `CRON_OVERDUE_MS` in `lib/admin/status.js`. Add `CRON_OVERDUE_HOURS` to `lib/admin/limits.js` and render each string as one template literal.
+- [ ] **SEC-7:** add `Permissions-Policy`, COOP and a report-only script CSP with middleware nonces, when there is a reason. Confirm Vercel sends HSTS (P4).
+- [ ] **SEC-4, the rest:** in `downloadMedia`, a streaming byte cap and an https + Instagram-CDN host check at the sync call site, after RM-3's blob-store tests.
+- [ ] **SEC-8, the rest:** fetch the Goodreads feed ourselves with a redirect policy and a ~2 MB cap, with RM-3's `bookFromFeedItem`.
+
+### Raw errors still logged (RM-10)
+
+SEC-6 fixed the public routes, the sync and the Spotify client. These still print a raw
+`err.message` or `String(error)`; route them through `describeError`:
+`lib/macos.ts`, `scripts/db-apply.mjs`, `scripts/test-db.mjs`, `scripts/instagram-token.mjs`,
+`scripts/spotify-reauth.mjs`.
+
+### Hardening ideas
+
+- [ ] `.gitignore`: `.env*` plus `!.env.example`, so a `.env.production` can't be committed.
+- [ ] `sharp(buffer, { failOn: "error", limitInputPixels: 40_000_000 })` in `lib/image-resize.js`.
+- [ ] Encrypt the Spotify and Instagram tokens in `integration_tokens` at rest (Better Auth's are already encrypted).
+- [ ] A least-privilege runtime DB role (DML only), separate from the DDL role (Kevin runs the grants).
+- [ ] `spotify:reauth` without `--save` prints the refresh token; require `--print` for that.
+- [ ] `lib/mdx.js`: disable gray-matter's `js` engine.
+- [ ] Cron route: accept GET only (Vercel sends GET; the README's curl uses GET).
+- [ ] The first run of `.github/workflows/ci.yml` happens when a branch is pushed or a PR is opened; check it passes.
+
+### Optional, default no
+
+- [ ] UD-4: "Double-tap" wording in the desktop tip for touch screens.
+- [ ] UD-15: a timer on the admin Check result's staleness.
+- [ ] UD-13: a "new posts were imported" notice after a stale Check is cleared (its "N new posts found" line stays with no list).
+- [ ] UP-5: highlight Blog in the nav while reading a post.
+- [ ] SEC-5: link keys.openpgp.org instead of pgp.mit.edu, or serve the key as `public/pgp.asc` (see "Renew the PGP key").
+
+### Minor follow-ups found while fixing
+
+Security and sync:
+- [ ] `lib/instagram.js`: a non-string truthy `paging.next` throws a TypeError at `next.replace`; add a `typeof next !== "string"` guard.
+- [ ] `lib/instagram.js`: when pagination stops (foreign host or unparseable URL) only a `console.warn` records it, not `summary.warnings`, so the cron and admin body don't show a page-1-only import.
+- [ ] `lib/instagram.js`: a `paging.next` with a `#fragment` passes the origin check; the token lands in the fragment and the request fails safe.
+- [ ] `pages/api/cron/sync-instagram.js`: a thrown non-Error now gives `detail: ""`; align it with `describeError`.
+
+Public UI:
+- [ ] `NavButton`: hovering the current item swaps its background to the ghost hover colour and hides the highlight; add `_hover` inside `_currentPage`.
+- [ ] The skip link is a plain `#main` anchor: it adds a history entry, and on `/projects?app=` Back first drops the hash.
+- [ ] NowPlaying marquee links: the focus ring is clipped by the container's `overflow: hidden`.
+- [ ] NowPlaying under reduced motion: long titles are cut with no ellipsis or `title`.
+- [ ] The blog post avatar grows from 28 to 32 px after the AvatarGroup removal.
+- [ ] /snapshots "Try again": the button unmounts during the spinner, so keyboard focus drops to the body.
+- [ ] The Sidebar's "Collapse sidebar" button shows the browser's focus ring, not Chakra's.
+
+Desktop and admin:
+- [ ] The tip's live region announces on short landscape screens where the banner is `display: none`, and again when crossing 64em.
+- [ ] Under `pointer: coarse`, the Zoom light's hit area reaches 4 px into a narrow Finder's Back button (toolbar padding-left 82 px; 88 px would clear it).
+- [ ] `Sidebar.tsx` keeps its own `'(min-width: 64em)'` string while `Desktop.tsx` has `WINDOWED_QUERY`; they can drift.
+- [ ] Restoring a window mid-minimize while another is also minimizing can leave the other one Dock slot off, then jump (three actions within about 420 ms; cosmetic).
+- [ ] Admin RunsTable: the Error column is at least 16rem wide even for runs without an error.
+- [ ] Not verified in a browser: real reduced-motion emulation, touch input (UD-4), and /admin (a 404 locally). Check /admin on production after deploying (InstagramCard Check/Import flow, the red error text, the long run errors on a phone, Close during an import).

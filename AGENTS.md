@@ -3,7 +3,7 @@
 A guide for coding agents working on this repo: how it is put together, and what must not
 break. Setup, env vars, migrations and runbooks are in [README.md](README.md). Open work and
 dated tasks are in [TODO.md](TODO.md). The latest audit is in [docs/audits/](docs/audits/).
-Last remapped 2026-11-05.
+Last remapped 2026-11-28.
 
 ## Stack and commands
 
@@ -18,14 +18,17 @@ Last remapped 2026-11-05.
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | `npm run test:unit` (the files in `tests/` and `tests/admin/`, run in parallel, 343 tests), then `tests/integration/**` one file at a time (4 tests that need no DB; the rest skip themselves when there is no test DB). A new unit-test folder must be added to `test:unit`'s globs |
-| `npm run db:test` and then `npm run test:integration` | Integration tests against a local `kw_test*` Docker Postgres, **never production** |
+| `npm test` | `npm run test:unit` (the files in `tests/` and `tests/admin/`, run in parallel, 365 tests), then `tests/integration/**` one file at a time (4 tests that need no DB; the rest skip themselves when there is no test DB). A new unit-test folder must be added to `test:unit`'s globs |
+| `npm run db:test -- reset` and then `npm run test:integration` | Integration tests against a local `kw_test*` Docker Postgres, **never production** |
 | `npm run lint`, `npx tsc --noEmit` | ESLint (core-web-vitals and TS rules) and the typecheck. Both must stay clean |
 | `npm run dev` | Dev server on :3000 (`.claude/launch.json` "dev") |
 
+CI (`.github/workflows/ci.yml`) runs lint, `tsc --noEmit` and `npm test` on every push to main and every pull request. It has no test DB, so the integration suites skip there.
+
 Tests are `.mjs` files that import the ESM `lib/` modules directly. `tests/helpers/` has the
-fakes (`admin-fakes`, `fetch-stub`, `db`, `github-stub`). `tests/fixtures/prod-schema.sql` is the
-dumped production schema that the integration DB is built from.
+fakes (`admin-fakes`, `cli-fetch-stub`, `db`, `fake-blob-env`, `fetch-stub`, `github-stub`) and
+`resolve-extensionless` (lets a test import a `pages/api` file, or a `.ts` file such as
+`windowManager.ts`). `tests/fixtures/prod-schema.sql` is the dumped production schema that the integration DB is built from.
 
 ## Map
 
@@ -43,24 +46,28 @@ pages/                 routes (thin: <Meta/> + <PageShell> + a body from compone
   api/cron/sync-instagram        daily 05:00 UTC cron → lib/instagram-sync.js
   api/admin/*, api/auth/[...all] thin shims over lib/admin/* and lib/auth.js
 components/
-  PageShell, Sidebar, Navbar, NavButton, Meta, NowPlaying, TopTracks, GitHubStats, PhotoPost
+  PageShell, Sidebar, SidebarContext, SidebarToggle, Navbar, NavButton, SiteTitle, Card, Meta,
+  NowPlaying, TopTracks, GitHubStats, PhotoPost, Emoji, navItems.ts (NAV_ITEMS)
+  theme.ts    the Chakra system: light-mode gray.focusRing override and the Link `underline` variant at full strength
   hooks.ts    useMediaQuery and useNowPlaying (shared by the sidebar, the shell and the desktop)
   pages/      page bodies (Home, Blog, Bookshelf, Snapshots, Statistics, Contact)
   projects/   data.ts (PROJECTS, the single source of truth), ProjectPage, ProjectDetail
   desktop/    the /projects desktop: Desktop, windowManager, Window, Dock, apps.ts (the one app record), hooks, CSS module
-  admin/      dashboard client components (client-safe imports only, see below)
+  admin/      dashboard client components (client-safe imports only, see below); colors.ts (ERROR_TEXT, import-free)
   ui/         Chakra CLI snippets, kept as generated (one ESLint rule relaxed for them)
 lib/
   db.js            the pg Pool singleton (max 3, attachDatabasePool) and sslFor
   redact.js        redact / describeError / capJson. Every log of an error or token goes through it
   rate-limit.js    in-memory, per-instance limiter (/api/snapshots only)
-  instagram*.js, media-probe.js, image-resize.js, blob-store.js, snapshots.js, sync-runs.js
+  api-guard.js     rejectUncacheable: GET/HEAD only and known query keys (/api/toptracks, /api/bookshelf)
+  instagram*.js, media-probe.js, image-resize.js, blob-store.js, sync-runs.js
+  snapshots.js     the read side's helpers: cache header, GET guard, clampInt, encodeCursor/decodeCursor, toSnapshotPost
   job-locks.js     the job_locks names and the one claim query (no imports)
   spotify.js, spotify-token.js, spotify-oauth.js
   auth.js          Better Auth, built lazily
   admin/           guard, owner, status, sync-limits, audit-log, spotify-reconnect,
-                   instagram-sync-route (server) + format, messages, client (client-safe)
-  mdx.js, formatter.js, fetcher.js, macos.ts
+                   instagram-sync-route (server) + format, messages, client, limits (client-safe)
+  site.js (no imports), mdx.js, formatter.js, fetcher.js, macos.ts
 scripts/           CLIs (npm run …). load-env.mjs reads .env/.env.local
 sql/               001–007 migrations (idempotent, applied by hand) + undo/
 docs/superpowers/  historic plans and specs for the admin panel (read-only history)
@@ -82,9 +89,9 @@ docs/superpowers/  historic plans and specs for the admin panel (read-only histo
   sitemap. Post slugs come from `getPostSlugs()` in `lib/mdx.js`.
 
 ### /projects desktop (`components/desktop/`)
-- `Desktop.tsx` orchestrates. It holds the `useReducer(wmReducer)` window state, a
-  ResizeObserver for the bounds, the tip banner (localStorage `projects:tip-dismissed`) and the
-  focus hand-off. It runs in two modes, chosen by `useMediaQuery('(min-width: 64em)')`:
+- `Desktop.tsx` orchestrates. It holds the `useReducer(wmReducer)` window state and a
+  ResizeObserver for the bounds, and uses `useTipBanner` (localStorage `projects:tip-dismissed`),
+  `useKeyWindowFocus` and `useAppScreenRoute` from `desktop/hooks.ts`. It runs in two modes, chosen by `useMediaQuery('(min-width: 64em)')`:
   - **Windowed:** Finder, Spotify and Terminal windows, plus the Dock.
   - **Small screens:** a full-screen `AppScreen` kept in `?app=` with a shallow push, so the
     browser's Back button closes it.
@@ -102,7 +109,9 @@ docs/superpowers/  historic plans and specs for the admin panel (read-only histo
 - `lib/macos.ts` (server only, getStaticProps) reads the Apple RSS feed and SOFA, and never goes
   below `FALLBACK_MACOS`. A background ISR refresh throws when SOFA fails, so the last good
   page stays live.
-- **No automated tests.** After any change, check /projects by hand at both breakpoints, with
+- **Tests:** `windowManager.ts` has unit tests (`tests/desktop-window-manager.test.mjs`, loaded
+  through the `.ts` retry in `tests/helpers/resolve-extensionless.mjs`). The components
+  (`Desktop`, `Window`, `Dock`, the hooks) have none. After any change to them, check /projects by hand at both breakpoints, with
   reduced motion, and in dark mode.
 
 ### Spotify
@@ -181,7 +190,8 @@ docs/superpowers/  historic plans and specs for the admin panel (read-only histo
   JSON-safe and never includes a token. `lib/admin/audit-log.js` writes `admin_audit_log`,
   accepting only the `ADMIN_EVENTS` allowlist, and caps the refusal rows in SQL.
 - **Client/server split:** components in `components/admin/` may import only
-  `lib/admin/{format,messages,client}.js`. Never import `sync-limits`, `spotify-token`,
+  `lib/admin/{format,messages,client,limits}.js`, `lib/fetcher.js` and import-free local files
+  (`colors.ts`, `types.ts`) and `../Card` (`components/Card.tsx`, Chakra only). Never import `sync-limits`, `spotify-token`,
   `audit-log` or `db` there, because each pulls `pg` into the client bundle. Numbers the client
   needs live in import-free modules: the panel limits are in `lib/admin/limits.js`, which
   `sync-limits.js` re-exports.
@@ -208,8 +218,8 @@ docs/superpowers/  historic plans and specs for the admin panel (read-only histo
   the comment and TODO.md before deleting something that looks redundant.
 - A refactor must not change behaviour: HTTP status, headers and body, DB writes, rendered
   output and CLI output stay the same. Run `npm test`, `npm run lint` and `npx tsc --noEmit`.
-  Areas with **no tests**: `components/desktop`, `media-probe`, `image-resize`, `blob-store`,
-  the public API routes other than the `/api/snapshots` list, `PhotoPost`, `lib/mdx.js`
+  Areas with **no tests**: the `components/desktop` components (not `windowManager.ts`), `media-probe`, `image-resize`, `blob-store`,
+  the public API routes other than the `/api/snapshots` list, `PhotoPost`, `lib/mdx.js`, and `lib/instagram.js` outside the DB-backed integration tests
   (`lib/macos.ts` has tests for its pure parsers only). For those, write a
   characterization test first, or check by hand in the browser in light and dark mode, below
   and above 64em.
