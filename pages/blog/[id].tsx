@@ -66,9 +66,10 @@ function Post({ source, meta }: PostProps) {
                         Back
                     </Link>
                 </Button>
-                <VStack align="left" gap={8}>
+                {/* Inter's 0-glyph is wide: 70ch measured 705 px; 60ch is about 605 px, within the 640 px target. */}
+                <VStack align="left" gap={8} maxW="60ch">
 
-                    <Heading as="h1">{meta.title}</Heading>
+                    <Heading as="h1" size={{ base: "2xl", md: "3xl" }}>{meta.title}</Heading>
                     <HStack>
                         <Avatar.Root size="sm">
                             <Avatar.Image src={meta.author_avatar} alt="" />

@@ -13,7 +13,7 @@ excerpt: Learn about all the changes I've made to my NAS since 2018 in this 2023
 It's been a while since I've written about my NAS. It has been running since 2018 and I've made some changes to it since then. 
 This year I've made some major changes to my NAS such as upgrading the CPU, RAM, adding a 36TB array, and upgrading to TrueNAS Scale. Over the years, I've added small upgrades like a 4TB pure flash SSD array. 
 
-<Heading size="md">Hardware</Heading>
+<Heading>Hardware</Heading>
 <Table.Root variant="line">
 <Table.Header>
 <Table.Row>
@@ -61,7 +61,7 @@ This year I've made some major changes to my NAS such as upgrading the CPU, RAM,
 </Table.Body>
 </Table.Root>
 
-<Heading size="md">Software</Heading>
+<Heading>Software</Heading>
 <p>This year I've finally decided to upgrade from FreeNAS Core to FreeNAS Scale. The primary reasons being that FreeNAS Scale is based on Linux and the ease of enabling hardware transcoding in Plex. As such, here are the current "apps" that I'm running on FreeNAS Scale.</p>
 
 <Box>
@@ -76,19 +76,19 @@ This year I've made some major changes to my NAS such as upgrading the CPU, RAM,
 </List.Root>
 </Box>
 
-<Heading size="md">Why the U-NAS Case?</Heading>
+<Heading>Why the U-NAS Case?</Heading>
 <p>I started off with the Fractal Design Node 304 but the case was starting to fall apart. This is where I began searching for the best hot-swappable case and found one made by U-NAS.</p>
 <p>The case can be a bit hard to work in and it requires routine maintenance as there is no dust filters built into the case. However, the hot-swappable functionality is great and it supports microATX motherboards with a bit of handwork.</p>
 
-<Heading size="md">What are all the drives for?</Heading>
+<Heading>What are all the drives for?</Heading>
 <p>I currently have a 4TB SSD array that is used as primary storage for everything. The 36TB HDD array is used for all media storage and the 12TB HDD array is used exclusively for macOS Time Machine backups.</p>
 <p>The 12TB array was originally used for media storage but I slowly ran out of storage space which is where the 36TB HDD array came into play. All of the arrays are configured in a ZRAID-1 setup so I can lose a drive and still have all of my data. However, as a best practice, I follow the 3-2-1 backup strategy with offsite backup.</p>
 
-<Heading size="md">What troubles have I run into?</Heading>
+<Heading>What troubles have I run into?</Heading>
 <p>There were a few. First off, you cannot use Registered ECC RAM with the ASRock Rack E3C246D4U2-2T motherboard. This is due to a limitation of the Intel C246 chipset. If you run into this issue, you'll need to use Unbuffered ECC RAM (UDIMMs).</p>
 <p>Secondly, when upgrading to FreeNAS Scale from FreeNAS Core, my legacy arrays were not recognized on FreeNAS Scale. You could fix this issue by manually upgrading each drive in the array. However, I decided to start fresh and restore from backups.</p>
 <p>Lastly, FreeNAS Scale still has a few bugs in the UI that need to be worked out. For example, you could not edit an app configuration after it has been created. This was fixed in the latest release.</p>
 
-<Heading size="md">What's next?</Heading>
+<Heading>What's next?</Heading>
 <p>I would like to upgrade the SSD array to larger capacity drives. This would be an expensive upgrade but I think it would be worth it. I will be waiting for SSD prices to drop before I make this upgrade.</p>
 <p>I would also like to upgrade my home network to 10GBe. This would allow me to take advantage of the 10GBe NIC on my motherboard and allow me to transfer files faster over Ethernet.</p>
