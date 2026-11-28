@@ -225,7 +225,9 @@ Public UI:
 
 Desktop and admin:
 - [ ] The tip's live region announces on short landscape screens where the banner is `display: none`, and again when crossing 64em.
-- [ ] Under `pointer: coarse`, the Zoom light's hit area reaches 4 px into a narrow Finder's Back button (toolbar padding-left 82 px; 88 px would clear it).
+- [ ] Optional: the skip link's target `<main id="main">` has no `tabIndex={-1}` (Chakra's SkipNavContent would add it). Browsers move the Tab start point anyway, but focus stays on the link after activation. Left out because /projects' focus recovery expects `document.body` (UP-5).
+- [ ] Optional: `useAppScreenRoute` (components/desktop/hooks.ts): after `?app=x` then the skip link's `#main`, widening past 64em makes `router.back()` drop only the hash, so `?app=x` stays in the URL in windowed mode (harmless, no screen shows).
+- [ ] Optional: `Desktop.activate` calls `requestFocus()` even when `openWindow` returns early before the first ResizeObserver tick (no bounds), so focus can jump to the current key window though nothing opened (first frame after mount only).
 - [ ] `Sidebar.tsx` keeps its own `'(min-width: 64em)'` string while `Desktop.tsx` has `WINDOWED_QUERY`; they can drift.
 - [ ] Restoring a window mid-minimize while another is also minimizing can leave the other one Dock slot off, then jump (three actions within about 420 ms; cosmetic).
 - [ ] Admin RunsTable: the Error column is at least 16rem wide even for runs without an error.

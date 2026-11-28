@@ -359,6 +359,6 @@ Do only the rows whose gate Kevin has answered yes (or whose production step he 
 
 ### Task 39: Final review and hand-off (orchestrator)
 
-- [ ] **Step 1:** One Opus reviewer reads `git diff 64bbfb9..HEAD` whole, against AGENTS.md "Rules for changes" and this plan's Review Focus. Fix what it finds (a fix is a new task with its own commit).
-- [ ] **Step 2:** `npm run lint && npx tsc --noEmit && npm test`, and the integration suite if available. Record the counts.
-- [ ] **Step 3:** Final report to Kevin: commits by phase; what changed for a visitor; what could not be verified locally (Task 20's carousel, Task 25's touch check, Task 26's admin, anything "integration not run"); the after-deploy checks; open decisions; P1 to P5. Do not push. Offer the push and PR as his call.
+- [x] **Step 1:** One Opus reviewer reads `git diff 64bbfb9..HEAD` whole, against AGENTS.md "Rules for changes" and this plan's Review Focus. Fix what it finds (a fix is a new task with its own commit).
+- [x] **Step 2:** `npm run lint && npx tsc --noEmit && npm test`, and the integration suite if available. Record the counts.
+- [x] **Step 3:** Final report to Kevin: commits by phase; what changed for a visitor; what could not be verified locally (Task 20's carousel, Task 25's touch check, Task 26's admin, anything "integration not run"); the after-deploy checks; open decisions; P1 to P5. Do not push. Offer the push and PR as his call.

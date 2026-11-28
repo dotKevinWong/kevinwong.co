@@ -219,7 +219,7 @@ docs/superpowers/  historic plans and specs for the admin panel (read-only histo
 - A refactor must not change behaviour: HTTP status, headers and body, DB writes, rendered
   output and CLI output stay the same. Run `npm test`, `npm run lint` and `npx tsc --noEmit`.
   Areas with **no tests**: the `components/desktop` components (not `windowManager.ts`), `media-probe`, `image-resize`, `blob-store`,
-  the public API routes other than the `/api/snapshots` list, `PhotoPost`, `lib/mdx.js`, and `lib/instagram.js` outside the DB-backed integration tests
+  the public API routes other than the `/api/snapshots` list, `PhotoPost`, `lib/mdx.js`, and `lib/instagram.js` apart from `fetchRecentMedia`'s paging guard and `shortcodeFromPermalink`, which have DB-free unit tests
   (`lib/macos.ts` has tests for its pure parsers only). For those, write a
   characterization test first, or check by hand in the browser in light and dark mode, below
   and above 64em.

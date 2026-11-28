@@ -687,6 +687,13 @@
   .finderToolbar {
     padding-left: 82px;
   }
+
+  /* Keeps the enlarged Zoom hit area (UD-4) off the Back button. */
+  @media (pointer: coarse) {
+    .finderToolbar {
+      padding-left: 88px;
+    }
+  }
 }
 
 /* ─── Spotify ──────────────────────────────────────────────── */
