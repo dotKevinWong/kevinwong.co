@@ -50,3 +50,7 @@ test("admin and auth paths deny framing and indexing; public paths keep 'self'",
     assert.equal(h.has("x-robots-tag"), false, path);
   }
 });
+
+test("image optimisation is off", () => {
+  assert.equal(nextConfig.images?.unoptimized, true);
+});

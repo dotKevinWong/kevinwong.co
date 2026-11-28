@@ -119,10 +119,10 @@ Order matters: Tasks 3 and 4 both edit `pages/api/toptracks.js` and `pages/api/b
 
 **Spec:** `verify-security.md` SEC-3. **Model:** Sonnet. **Files:** Modify `next.config.js`, `tests/next-config.test.mjs`.
 
-- [ ] **Step 1:** Add the block's test "image optimisation is off". `node --test tests/next-config.test.mjs`. Expected: 3 pass, 1 FAIL.
-- [ ] **Step 2:** Add `images: { unoptimized: true }` with the block's comment. Test file: 4 of 4.
-- [ ] **Step 3:** Restart the preview. The block's `curl` to `/_next/image` returns 404; `/`, `/projects`, `/stats`, `/snapshots` still show their images.
-- [ ] **Step 4:** Full checks, then commit: `Turn off the unused /_next/image optimizer`.
+- [x] **Step 1:** Add the block's test "image optimisation is off". `node --test tests/next-config.test.mjs`. Expected: 3 pass, 1 FAIL.
+- [x] **Step 2:** Add `images: { unoptimized: true }` with the block's comment. Test file: 4 of 4.
+- [x] **Step 3:** Restart the preview. The block's `curl` to `/_next/image` returns 404; `/`, `/projects`, `/stats`, `/snapshots` still show their images.
+- [x] **Step 4:** Full checks, then commit: `Turn off the unused /_next/image optimizer`.
 
 ### Task 7: Bound what the sync trusts from Instagram (SEC-4, do-now parts)
 

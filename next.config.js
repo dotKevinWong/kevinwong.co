@@ -12,6 +12,8 @@ const ADMIN_HEADERS = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // No page uses next/image; this closes /_next/image so nobody can spend the image quota.
+  images: { unoptimized: true },
   // The Spotify credentials (SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET) are read from
   // process.env at runtime. Don't list them under `env` here: that inlines their
   // values into the compiled output, client bundles included.
