@@ -307,9 +307,9 @@ The desktop has no automated tests apart from what Task 22 adds. Every task ends
 
 **Spec:** `verify-ui-desktop-admin.md` UD-6, UD-7, UD-4 (hit areas only). **Model:** Sonnet. **Files:** Modify `components/desktop/hooks.ts`, `components/desktop/Dock.tsx`, `components/desktop/Desktop.module.css`. Three commits, one per block; full checks after each.
 
-- [ ] **Step 1 (UD-6):** Apply and run the block's checks (open an app at 375 px so `?app=` appears, widen to 1280 px: `?app=` is gone and Back leaves the page). Commit: `Clear ?app= when the desktop leaves small-screen mode`.
-- [ ] **Step 2 (UD-7):** Apply and run the block's checks (a minimized window's Dock button has its own accessible name saying it is minimized; the Dock preview still renders). Commit: `Name minimized windows in the Dock`.
-- [ ] **Step 3 (UD-4):** Apply the CSS and run the block's checks: at 1280 px with a mouse the lights look identical and `getComputedStyle(document.querySelector('[aria-label^="Close"]').parentElement).gap` is still `8px`; inactive windows are still grey; a narrow Finder's lights do not overlap Back. The block's touch check (a touch-emulating browser at 1180×820) cannot be run in the preview pane: record it as "not verified, check on a tablet" in the ledger. Commit: `Enlarge the traffic lights' hit areas for touch`.
+- [x] **Step 1 (UD-6):** Apply and run the block's checks (open an app at 375 px so `?app=` appears, widen to 1280 px: `?app=` is gone and Back leaves the page). Commit: `Clear ?app= when the desktop leaves small-screen mode`.
+- [x] **Step 2 (UD-7):** Apply and run the block's checks (a minimized window's Dock button has its own accessible name saying it is minimized; the Dock preview still renders). Commit: `Name minimized windows in the Dock`.
+- [x] **Step 3 (UD-4):** Apply the CSS and run the block's checks: at 1280 px with a mouse the lights look identical and `getComputedStyle(document.querySelector('[aria-label^="Close"]').parentElement).gap` is still `8px`; inactive windows are still grey; a narrow Finder's lights do not overlap Back. The block's touch check (a touch-emulating browser at 1180×820) cannot be run in the preview pane: record it as "not verified, check on a tablet" in the ledger. Commit: `Enlarge the traffic lights' hit areas for touch`.
 
 ### Task 26: Admin panel fixes (UD-12, UD-14, UD-15 Close button)
 
